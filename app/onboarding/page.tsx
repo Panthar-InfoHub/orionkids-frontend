@@ -23,11 +23,10 @@ export default function OnboardingPage() {
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
-              width={125}
-              height={58}
+              width={115}
+              height={61}
               priority
-              className="h-11 w-auto object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[110px] sm:w-[128px] lg:w-[144px] h-auto object-contain shrink-0"
             />
           </Link>
 

@@ -66,18 +66,17 @@ export function ReportHeader({
 
   return (
     <header className="w-full bg-white border-b border-[#E2E8F0] sticky top-0 z-40 print:hidden shadow-xs">
-      <div className="max-w-[1280px] w-full mx-auto px-2.5 sm:px-6 lg:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-[1280px] w-full mx-auto px-2.5 sm:px-6 lg:px-8 h-[64px] sm:h-[76px] lg:h-[84px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand Logo + Fun Brain Lab Tag */}
         <div className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3.5 shrink-0">
           <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
-              width={130}
-              height={65}
+              width={115}
+              height={61}
               priority
-              className="w-[96px] xs:w-[110px] sm:w-[130px] h-auto object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[96px] xs:w-[110px] sm:w-[126px] lg:w-[142px] h-auto object-contain shrink-0"
             />
           </Link>
 

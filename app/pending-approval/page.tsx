@@ -45,16 +45,15 @@ export default function PendingApprovalPage() {
       <div className="w-full h-[6px] bg-[#FFD54F]" />
 
       <header className="w-full bg-white border-b border-[#E7EDF6] sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto h-[76px] px-4 sm:px-8 flex items-center justify-between">
-          <Link href="/" className="flex items-center" aria-label="OrionKids Home">
+        <div className="max-w-7xl mx-auto h-[72px] sm:h-[78px] lg:h-[84px] px-4 sm:px-8 flex items-center justify-between">
+          <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
-              width={125}
-              height={58}
+              width={115}
+              height={61}
               priority
-              className="h-10 w-auto object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[108px] sm:w-[124px] lg:w-[138px] h-auto object-contain shrink-0"
             />
           </Link>
 

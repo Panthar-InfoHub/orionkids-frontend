@@ -154,7 +154,7 @@ export function Navbar() {
           isVisible ? "translate-y-0 shadow-sm" : "-translate-y-full pointer-events-none"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-[31px] h-[68px] flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[76px] lg:h-[84px] xl:h-[90px] 2xl:h-[96px] flex items-center justify-between gap-4 lg:gap-6">
           {/* Brand Logo & Pill Tag */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             <Link
@@ -168,20 +168,19 @@ export function Navbar() {
                 width={115}
                 height={61}
                 priority
-                className="w-[96px] sm:w-[110px] xl:w-[115px] h-auto object-contain shrink-0"
-                style={{ width: "auto", height: "auto" }}
+                className="w-[104px] sm:w-[120px] lg:w-[132px] xl:w-[148px] 2xl:w-[160px] h-auto object-contain shrink-0"
               />
             </Link>
 
             {/* Tagline Pill */}
             <div
-              className="hidden xl:inline-flex items-center gap-1 px-[9px] py-[3px] h-[19px] rounded-full bg-[#D8F3FF] text-[#0A1D3D] border-[1.5px] border-[#0A1D3D] whitespace-nowrap shrink-0"
+              className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 h-[22px] rounded-full bg-[#D8F3FF] text-[#0A1D3D] border-[1.5px] border-[#0A1D3D] whitespace-nowrap shrink-0"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
               }}
             >
               <span className="text-[10px] leading-none">🚀</span>
-              <span className="text-[9px] font-[800] tracking-[0.2px] uppercase leading-none text-[#0A1D3D]">
+              <span className="text-[9.5px] font-[800] tracking-[0.2px] uppercase leading-none text-[#0A1D3D]">
                 {SITE_CONFIG.tagline}
               </span>
             </div>

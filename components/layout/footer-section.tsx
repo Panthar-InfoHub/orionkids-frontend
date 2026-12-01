@@ -868,11 +868,10 @@ export function FooterSection() {
               <Image
                 src={LOGO_SRC}
                 alt="OrionKids — Where Every Kid Is a Star"
-                width={125}
-                height={60}
+                width={115}
+                height={61}
                 unoptimized
-                className="mt-3 sm:mt-4 w-[115px] sm:w-[125px] h-auto"
-                style={{ width: "auto", height: "auto" }}
+                className="mt-3 sm:mt-4 w-[115px] sm:w-[130px] lg:w-[144px] h-auto object-contain"
               />
             </Link>
           </div>

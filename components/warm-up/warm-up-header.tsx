@@ -22,16 +22,15 @@ export function WarmUpHeader({ currentStep, totalSteps, isLastStep, isCompleted 
 
       {/* 2. Main Navigation Bar */}
       <div className="w-full bg-[#FFFFFF] border-b border-[#D8DFE8]">
-        <div className="max-w-[1440px] w-full mx-auto h-[64px] sm:h-[72px] px-4 sm:px-6 lg:px-8 xl:px-[88px] flex items-center gap-[24px] sm:gap-[35px]">
+        <div className="max-w-[1440px] w-full mx-auto h-[64px] sm:h-[76px] lg:h-[84px] px-4 sm:px-6 lg:px-8 xl:px-[88px] flex items-center gap-[24px] sm:gap-[35px]">
           <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
-              width={126}
-              height={60}
+              width={115}
+              height={61}
               priority
-              className="w-[115px] h-[54px] sm:w-[130px] sm:h-[62px] object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[104px] sm:w-[122px] lg:w-[136px] xl:w-[146px] h-auto object-contain shrink-0"
             />
           </Link>
 
