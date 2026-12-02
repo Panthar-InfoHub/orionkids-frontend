@@ -19,14 +19,14 @@ export function GameAssessmentSection() {
   return (
     <section
       id="game-assessment-section"
-      className="relative w-full lg:min-h-[760px] overflow-hidden py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 xl:px-[88px] flex items-center select-none scroll-mt-16 bg-[#DAF5EA]"
+      className="relative w-full lg:min-h-[760px] overflow-hidden py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 xl:px-[88px] flex items-center select-none scroll-mt-16 bg-home-bg-secondary text-home-text-primary"
     >
-      {/* Dreamy pink radial glow in top-right corner */}
+      {/* Warm sunlight radial glow in top-right corner */}
       <div
         className="absolute -top-16 -right-16 w-[450px] h-[450px] lg:w-[550px] lg:h-[550px] rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 182, 218, 0.55) 0%, rgba(255, 182, 218, 0) 70%)",
+            "radial-gradient(circle, rgba(255, 252, 246, 0.78) 0%, rgba(255, 216, 94, 0.22) 42%, rgba(237, 228, 213, 0) 72%)",
         }}
       />
 
@@ -35,7 +35,7 @@ export function GameAssessmentSection() {
 
           {/* ================= LEFT COLUMN: GAME TABLET CARD ================= */}
           <div className="w-full min-w-0 max-w-[620px] lg:flex-[1.25] relative">
-            <QuestPreviewContainer />
+            <QuestPreviewContainer className="bg-[#FFFCF6] border-[#24324A] shadow-[0_20px_50px_rgba(36,50,74,0.08)]" />
           </div>
 
           {/* ================= RIGHT COLUMN: FEATURES & BADGE ================= */}
@@ -45,7 +45,7 @@ export function GameAssessmentSection() {
             <div className="relative flex items-center gap-3 mb-6 select-none">
               {/* Pill */}
               <div
-                className="inline-flex items-center justify-center gap-1.5 bg-[#DDF4FF] text-[#0A1D3D] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_0px_#0A1D3D] hover:scale-105 transition-transform"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#BFE5F2] text-[#24324A] rounded-full border-2 border-[#24324A] shadow-[2px_2px_0px_0px_#24324A] hover:scale-105 transition-transform"
                 style={{
                   height: "26px",
                   padding: "4px 14px",
@@ -76,7 +76,7 @@ export function GameAssessmentSection() {
 
             {/* Headline */}
             <h2
-              className="text-[#0A1D3D] mb-4 text-left font-extrabold"
+              className="text-[#24324A] mb-4 text-left font-extrabold"
               style={{
                 fontFamily: JAKARTA,
                 fontSize: "clamp(32px, 3vw + 16px, 46px)",
@@ -91,7 +91,7 @@ export function GameAssessmentSection() {
 
             {/* Subtitle */}
             <p
-              className="text-[#526176] mb-6 max-w-[500px] text-base sm:text-[17px] leading-[1.65]"
+              className="text-[#62666D] mb-6 max-w-[500px] text-base sm:text-[17px] leading-[1.65]"
               style={{ fontFamily: INTER }}
             >
               A pattern to recognize. A narrative to delve into. A puzzle to crack.
@@ -104,13 +104,13 @@ export function GameAssessmentSection() {
               {CHECKLIST_ITEMS.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span
-                    className="text-[#0A1D3D] font-bold text-sm leading-[21px] shrink-0"
+                    className="text-[#24324A] font-bold text-sm leading-[21px] shrink-0"
                     aria-hidden="true"
                   >
                     ✓
                   </span>
                   <span
-                    className="text-[14px] sm:text-[15px] leading-[21px] font-medium text-[#0A1D3D]"
+                    className="text-[14px] sm:text-[15px] leading-[21px] font-medium text-[#24324A]"
                     style={{ fontFamily: INTER }}
                   >
                     {item}
@@ -123,7 +123,7 @@ export function GameAssessmentSection() {
             <div className="mb-7">
               <a
                 href="#games"
-                className="group inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-[800] text-[#0A1D3D] hover:underline"
+                className="group inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-[800] text-[#24324A] hover:underline"
                 style={{ fontFamily: JAKARTA }}
               >
                 <span>Explore OrionKids Games</span>

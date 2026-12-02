@@ -81,7 +81,7 @@ export function InsightReportSection() {
   return (
     <section
       id="insight-report-section"
-      className="relative w-full bg-[#0A1D3D] text-white overflow-hidden select-none scroll-mt-16 pt-12 pb-24 sm:pb-32 lg:pt-[38px] lg:pb-40"
+      className="relative w-full bg-[#24324A] text-white overflow-hidden select-none scroll-mt-16 pt-12 pb-24 sm:pb-32 lg:pt-[38px] lg:pb-40"
     >
       {/* Background dots */}
       <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
@@ -137,7 +137,7 @@ export function InsightReportSection() {
             </h2>
 
             <p
-              className="mb-6 lg:mb-[34px] max-w-[446px] text-[16px] sm:text-[18px] text-[#8E9BB3]"
+              className="mb-6 lg:mb-[34px] max-w-[446px] text-[16px] sm:text-[18px] text-[#CBD5E1]"
               style={{
                 fontFamily: JAKARTA,
                 fontWeight: 600,
@@ -150,10 +150,10 @@ export function InsightReportSection() {
               <br className="hidden sm:block" /> readable learning profile no rankings, no labels.
             </p>
 
-            {/* Callout: 446 wide, radius 16, 2px #FFD54F border, padding 16, gap 8 */}
-            <div className="mb-8 lg:mb-[46px] flex w-full max-w-[446px] flex-col gap-[8px] rounded-[16px] border-2 border-[#FFD54F] bg-white p-[16px] text-left">
+            {/* Callout: 446 wide, radius 16, 2px #FFD85E border, padding 16, gap 8 */}
+            <div className="mb-8 lg:mb-[46px] flex w-full max-w-[446px] flex-col gap-[8px] rounded-[16px] border-2 border-[#FFD85E] bg-[#FFFCF6] p-[16px] text-left">
               <h3
-                className="flex items-center gap-1.5 text-black"
+                className="flex items-center gap-1.5 text-[#24324A]"
                 style={{
                   fontFamily: JAKARTA,
                   fontWeight: 800,
@@ -166,7 +166,7 @@ export function InsightReportSection() {
                 <span>Thoughtful Technology. Human Context.</span>
               </h3>
               <p
-                className="text-[#526176]"
+                className="text-[#62666D]"
                 style={{
                   fontFamily: INTER,
                   fontWeight: 400,

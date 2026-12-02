@@ -8,7 +8,7 @@ export function EverydaySupportSection() {
   return (
     <section
       id="everyday-support-section"
-      className="relative w-full bg-white text-[#0A1D3D] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12 select-none scroll-mt-16"
+      className="relative w-full bg-home-bg-primary text-home-text-primary py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12 select-none scroll-mt-16"
     >
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
@@ -32,7 +32,7 @@ export function EverydaySupportSection() {
               </div>
 
               {/* Main Photo Card */}
-              <div className="relative z-10 w-full aspect-[1/0.92] sm:aspect-[1/0.88] rounded-[32px] sm:rounded-[36px] overflow-hidden   bg-slate-100">
+              <div className="relative z-10 w-full aspect-[1/0.92] sm:aspect-[1/0.88] rounded-[32px] sm:rounded-[36px] overflow-hidden bg-home-bg-secondary border border-home-border-soft">
                 <Image
                   src={encodeURI("/images/child with laptop.jpg")}
                   alt="Child interacting with laptop learning activity"
@@ -46,7 +46,7 @@ export function EverydaySupportSection() {
                 {/* Floating Badge 1: BLAST OFF! (Top Right) */}
                 <div className="absolute top-[16px] sm:top-[20px] right-3 sm:right-4 md:right-6 z-20">
                   <div
-                    className="inline-flex items-center gap-1.5 px-[9px] sm:px-[10px] py-[6px] sm:py-[8px] h-[28px] sm:h-[31px] bg-[#D8F3FF] text-[#0A1D3D] rounded-[14px] border-2 border-[#0A1D3D] shadow-[2px_3px_0px_0px_#0A1D3D] -rotate-[-5deg] hover:rotate-0 transition-transform cursor-pointer select-none whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-[9px] sm:px-[10px] py-[6px] sm:py-[8px] h-[28px] sm:h-[31px] bg-[#BFE5F2] text-[#24324A] rounded-[14px] border-2 border-[#24324A] shadow-[2px_3px_0px_0px_#24324A] -rotate-[-5deg] hover:rotate-0 transition-transform cursor-pointer select-none whitespace-nowrap"
                     style={{
                       fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                     }}
@@ -61,7 +61,7 @@ export function EverydaySupportSection() {
                 {/* Floating Badge 2: SUPERSTAR APPROVED! (Bottom Left) */}
                 <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 z-20">
                   <div
-                    className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 bg-[#DDF4FF] text-[#0A1D3D] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_#0A1D3D] hover:scale-105 active:scale-95 transition-transform cursor-pointer "
+                    className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 bg-[#BFE5F2] text-[#24324A] rounded-full border-2 border-[#24324A] shadow-[2px_2px_0px_#24324A] hover:scale-105 active:scale-95 transition-transform cursor-pointer "
                     style={{
                       fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                     }}
@@ -76,7 +76,7 @@ export function EverydaySupportSection() {
 
               {/* Sub-caption beneath photo */}
               <p
-                className="text-[11px] sm:text-xs text-[#526176] mt-3 font-normal text-left"
+                className="text-[11px] sm:text-xs text-[#62666D] mt-3 font-normal text-left"
                 style={{
                   fontFamily: "var(--font-inter), 'Inter', sans-serif",
                 }}
@@ -112,7 +112,7 @@ export function EverydaySupportSection() {
 
             {/* Main Headline with Target Icon */}
             <h2
-              className="text-2xl xs:text-3xl sm:text-4xl lg:text-[46px] font-[800] text-[#0A1D3D] leading-[1.15] tracking-[-0.5px] sm:tracking-[-1px] mb-4 flex flex-wrap items-center gap-x-2 sm:gap-x-3"
+              className="text-2xl xs:text-3xl sm:text-4xl lg:text-[46px] font-[800] text-[#24324A] leading-[1.15] tracking-[-0.5px] sm:tracking-[-1px] mb-4 flex flex-wrap items-center gap-x-2 sm:gap-x-3"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
               }}
@@ -131,7 +131,7 @@ export function EverydaySupportSection() {
 
             {/* Subtitle Description */}
             <p
-              className="text-[15px] sm:text-[16px] font-normal text-[#526176] leading-[1.6] max-w-xl mb-7"
+              className="text-[15px] sm:text-[16px] font-normal text-[#62666D] leading-[1.6] max-w-xl mb-7"
               style={{
                 fontFamily: "var(--font-inter), 'Inter', sans-serif",
               }}
@@ -139,13 +139,13 @@ export function EverydaySupportSection() {
               Personalized development plans connect a child&apos;s learning profile to manageable activities at school and at home.
             </p>
 
-            {/* Support Card Container (#F0E6FF) */}
-            <div className="w-full max-w-[560px] bg-[#F0E6FF] rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 text-left border border-[#E9D5FF] shadow-sm">
+            {/* Support Card Container (Warm White #FFFCF6 + Soft Border #E5DCCF) */}
+            <div className="w-full max-w-[560px] bg-home-bg-card rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 text-left border-2 border-home-border-soft shadow-[0_10px_28px_rgba(36,50,74,0.06)]">
               
               {/* Header Row */}
               <div className="flex items-center justify-between pb-3 select-none">
                 <span
-                  className="text-xs sm:text-[13px] font-extrabold text-[#0A1D3D] flex items-center gap-1.5"
+                  className="text-xs sm:text-[13px] font-extrabold text-[#24324A] flex items-center gap-1.5"
                   style={{
                     fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                   }}
@@ -154,7 +154,7 @@ export function EverydaySupportSection() {
                   <span className="text-sm">🧮</span>
                 </span>
                 <span
-                  className="text-[11px] sm:text-xs text-[#6B7280] font-normal"
+                  className="text-[11px] sm:text-xs text-[#62666D] font-normal"
                   style={{
                     fontFamily: "var(--font-inter), 'Inter', sans-serif",
                   }}
@@ -165,7 +165,7 @@ export function EverydaySupportSection() {
 
               {/* Activity Headline */}
               <h3
-                className="text-[18px] sm:text-[20px] font-[800] text-[#0A1D3D] leading-snug mb-2"
+                className="text-[18px] sm:text-[20px] font-[800] text-[#24324A] leading-snug mb-2"
                 style={{
                   fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                 }}
@@ -175,7 +175,7 @@ export function EverydaySupportSection() {
 
               {/* Activity Description */}
               <p
-                className="text-xs sm:text-[13px] text-[#526176] leading-relaxed mb-5 font-normal"
+                className="text-xs sm:text-[13px] text-[#62666D] leading-relaxed mb-5 font-normal"
                 style={{
                   fontFamily: "var(--font-inter), 'Inter', sans-serif",
                 }}
@@ -189,7 +189,7 @@ export function EverydaySupportSection() {
                 {/* Scenario 1: At home */}
                 <div className="flex flex-col">
                   <span
-                    className="text-xs font-black text-[#0A1D3D] flex items-center gap-1 mb-1"
+                    className="text-xs font-black text-[#24324A] flex items-center gap-1 mb-1"
                     style={{
                       fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                     }}
@@ -198,7 +198,7 @@ export function EverydaySupportSection() {
                     <span>At Home</span>
                   </span>
                   <p
-                    className="text-[11px] sm:text-xs text-[#526176] leading-relaxed font-normal"
+                    className="text-[11px] sm:text-xs text-[#62666D] leading-relaxed font-normal"
                     style={{
                       fontFamily: "var(--font-inter), 'Inter', sans-serif",
                     }}
@@ -210,7 +210,7 @@ export function EverydaySupportSection() {
                 {/* Scenario 2: In the classroom */}
                 <div className="flex flex-col">
                   <span
-                    className="text-xs font-black text-[#0A1D3D] flex items-center gap-1 mb-1"
+                    className="text-xs font-black text-[#24324A] flex items-center gap-1 mb-1"
                     style={{
                       fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                     }}
@@ -219,7 +219,7 @@ export function EverydaySupportSection() {
                     <span>In The Classroom</span>
                   </span>
                   <p
-                    className="text-[11px] sm:text-xs text-[#526176] leading-relaxed font-normal"
+                    className="text-[11px] sm:text-xs text-[#62666D] leading-relaxed font-normal"
                     style={{
                       fontFamily: "var(--font-inter), 'Inter', sans-serif",
                     }}
@@ -231,9 +231,9 @@ export function EverydaySupportSection() {
               </div>
 
               {/* Divider Line */}
-              <div className="w-full border-t border-[#D8B4FE]/60 pt-3.5">
+              <div className="w-full border-t border-home-border-soft pt-3.5">
                 <p
-                  className="text-[11px] sm:text-xs text-[#526176] leading-relaxed font-normal"
+                  className="text-[11px] sm:text-xs text-[#62666D] leading-relaxed font-normal"
                   style={{
                     fontFamily: "var(--font-inter), 'Inter', sans-serif",
                   }}

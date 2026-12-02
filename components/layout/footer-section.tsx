@@ -305,7 +305,15 @@ const ArrowDiagonal = () => (
 /*  Sticky Layered Reveal Footer with Falling Doodle Cards             */
 /* ------------------------------------------------------------------ */
 
-export function FooterSection() {
+export interface FooterSectionProps {
+  bgClassName?: string;
+  dividerClassName?: string;
+}
+
+export function FooterSection({
+  bgClassName = "bg-[#DAF5E9]",
+  dividerClassName = "border-[#F0E6FF]",
+}: FooterSectionProps = {}) {
   const footerRef = useRef<HTMLElement>(null);
   const desktopContainerRef = useRef<HTMLDivElement>(null);
   const mobileContainerRef = useRef<HTMLDivElement>(null);
@@ -806,7 +814,7 @@ export function FooterSection() {
           (footerRef.current as HTMLElement & { inert: boolean }).inert = false;
         }
       }}
-      className={`w-full bg-[#DAF5E9] text-[#0A1D3D] select-none pt-7 sm:pt-8 scroll-mt-16 ${
+      className={`w-full ${bgClassName} text-[#0A1D3D] select-none pt-7 sm:pt-8 scroll-mt-16 ${
         isFlowMode
           ? "relative z-10 orion-footer-flow"
           : "sticky bottom-0 left-0 z-0 orion-footer-sticky"
@@ -1075,7 +1083,7 @@ export function FooterSection() {
 
         {/* ================= LEGAL ROW ================= */}
         <div
-          className="mt-6 pt-4 border-t border-[#F0E6FF] flex flex-col md:flex-row items-center justify-between gap-3 text-[10px] sm:text-[11px] text-[#0A1D3D] font-medium text-center md:text-left"
+          className={`mt-6 pt-4 border-t ${dividerClassName} flex flex-col md:flex-row items-center justify-between gap-3 text-[10px] sm:text-[11px] text-[#0A1D3D] font-medium text-center md:text-left`}
           style={{ fontFamily: INTER }}
         >
           <CopyrightNotice />

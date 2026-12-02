@@ -25,7 +25,11 @@ import {
 } from "@/lib/api/auth";
 import { ProfileAvatar } from "@/components/shared/profile-avatar";
 
-export function Navbar() {
+export interface NavbarProps {
+  className?: string;
+}
+
+export function Navbar({ className = "bg-white border-slate-200" }: NavbarProps) {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -150,7 +154,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`w-full bg-white border-b border-slate-200 sticky top-0 z-40 transition-transform duration-300 ease-in-out will-change-transform ${
+        className={`w-full border-b sticky top-0 z-40 transition-transform duration-300 ease-in-out will-change-transform ${className} ${
           isVisible ? "translate-y-0 shadow-sm" : "-translate-y-full pointer-events-none"
         }`}
       >
