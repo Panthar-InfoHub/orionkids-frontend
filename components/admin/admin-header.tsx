@@ -17,18 +17,17 @@ export function AdminHeader() {
 
   return (
     <header className="w-full bg-white border-b border-slate-200 sticky top-0 z-40 select-none shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] lg:h-[80px] flex items-center justify-between gap-4">
         {/* Left: Brand Logo + Admin Control Center Pill */}
         <div className="flex items-center gap-3 shrink-0">
-          <Link href="/" className="flex items-center" aria-label="OrionKids Home">
+          <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
               width={115}
-              height={58}
+              height={61}
               priority
-              className="h-9 sm:h-10 w-auto object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[104px] sm:w-[120px] lg:w-[134px] h-auto object-contain shrink-0"
             />
           </Link>
 

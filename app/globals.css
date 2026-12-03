@@ -3,11 +3,29 @@
 :root {
   --background: #ffffff;
   --foreground: #0A1D3D;
+
+  /* Homepage Warm Beige Theme Tokens */
+  --home-bg-primary: #F5F0E6;
+  --home-bg-secondary: #EDE4D5;
+  --home-bg-card: #FFFCF6;
+  --home-text-primary: #24324A;
+  --home-text-secondary: #62666D;
+  --home-accent-yellow: #FFD85E;
+  --home-accent-blue: #BFE5F2;
+  --home-border-soft: #E5DCCF;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-home-bg-primary: var(--home-bg-primary);
+  --color-home-bg-secondary: var(--home-bg-secondary);
+  --color-home-bg-card: var(--home-bg-card);
+  --color-home-text-primary: var(--home-text-primary);
+  --color-home-text-secondary: var(--home-text-secondary);
+  --color-home-accent-yellow: var(--home-accent-yellow);
+  --color-home-accent-blue: var(--home-accent-blue);
+  --color-home-border-soft: var(--home-border-soft);
   --font-sans: var(--font-outfit), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-plus-jakarta: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-inter: var(--font-inter), "Inter", system-ui, sans-serif;

@@ -15,10 +15,10 @@ import { FooterSection } from "@/components/layout/footer-section";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col selection:bg-[#FFD600] selection:text-[#1E293B]">
-      <PageCurtain>
-        <AnnouncementBar />
-        <Navbar />
+    <main className="min-h-screen flex flex-col bg-home-bg-primary text-home-text-primary selection:bg-[#FFD85E] selection:text-[#24324A]">
+      <PageCurtain className="bg-home-bg-primary">
+        <AnnouncementBar bg="bg-[#BFE5F2]" />
+        <Navbar className="bg-[#FFFCF6] border-[#E5DCCF]" />
         <HeroSection />
         <ConstellationSection />
         <GameAssessmentSection />
@@ -30,7 +30,7 @@ export default function Home() {
         <TestimonialsSection />
         <CtaBannerSection />
       </PageCurtain>
-      <FooterSection />
+      <FooterSection bgClassName="bg-[#EDE4D5]" dividerClassName="border-[#E5DCCF]" />
     </main>
   );
 }

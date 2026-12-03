@@ -1,0 +1,20 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OrionKids warm-up exploration graphic">
+  <defs>
+    <linearGradient id="warmupFallbackBg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E7" />
+      <stop offset="0.55" stop-color="#EFF8FC" />
+      <stop offset="1" stop-color="#FDF2F8" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#warmupFallbackBg)" />
+  <circle cx="170" cy="130" r="76" fill="#FFE8A3" fill-opacity="0.55" />
+  <circle cx="790" cy="400" r="96" fill="#C7EBFA" fill-opacity="0.55" />
+  <circle cx="480" cy="255" r="118" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4" />
+  <path d="M480 165L502.5 216.2L558 221.6L516.3 258.5L528.2 313L480 284.7L431.8 313L443.7 258.5L402 221.6L457.5 216.2L480 165Z" fill="#FFD54F" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="462" cy="242" r="5" fill="#0A1D3D" />
+  <circle cx="498" cy="242" r="5" fill="#0A1D3D" />
+  <path d="M466 260C473 268 487 268 494 260" stroke="#0A1D3D" stroke-width="4.5" stroke-linecap="round" />
+  <rect x="330" y="405" width="300" height="36" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <text x="480" y="428" text-anchor="middle" fill="#0A1D3D" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">OrionKids Warm-Up Adventure</text>
+</svg>
+

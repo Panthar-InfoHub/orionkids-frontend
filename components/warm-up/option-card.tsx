@@ -2,7 +2,6 @@
 
 import React from "react";
 import { WarmUpOption } from "./warm-up-data";
-
 import { HappyFace, CalmFace, SleepyFace, WorriedFace } from "./expressive-faces";
 
 interface OptionCardProps {
@@ -10,27 +9,91 @@ interface OptionCardProps {
   isSelected: boolean;
   onSelect: (id: string) => void;
   layout?: "grid-2" | "grid-3" | "grid-4";
+  selectionMode?: "single" | "multi";
+  isPendingAdvance?: boolean;
+  disabled?: boolean;
 }
 
 const JAKARTA = "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif";
 
 function renderFaceIcon(id: string) {
+  const faceClass = "w-[50px] h-[50px] sm:w-[60px] sm:h-[60px] lg:w-[68px] lg:h-[68px]";
   switch (id) {
     case "happy":
-      return <HappyFace className="w-[54px] h-[54px] sm:w-[82px] sm:h-[82px]" />;
+      return <HappyFace className={faceClass} />;
     case "okay":
     case "calm":
-      return <CalmFace className="w-[54px] h-[54px] sm:w-[82px] sm:h-[82px]" />;
+      return <CalmFace className={faceClass} />;
     case "sleepy":
-      return <SleepyFace className="w-[54px] h-[54px] sm:w-[82px] sm:h-[82px]" />;
+      return <SleepyFace className={faceClass} />;
     case "worried":
-      return <WorriedFace className="w-[54px] h-[54px] sm:w-[82px] sm:h-[82px]" />;
+      return <WorriedFace className={faceClass} />;
     default:
       return null;
   }
 }
 
-export function OptionCard({ option, isSelected, onSelect, layout = "grid-2" }: OptionCardProps) {
+function SelectionIndicator({
+  isSelected,
+  selectionMode,
+}: {
+  isSelected: boolean;
+  selectionMode: "single" | "multi";
+}) {
+  if (selectionMode === "multi") {
+    return (
+      <div
+        className={`w-[18px] h-[18px] rounded-[5px] flex items-center justify-center shrink-0 transition-all ${
+          isSelected
+            ? "border-2 border-[#6739B7] bg-[#6739B7] text-white"
+            : "border-2 border-[#D8DFE8] bg-white"
+        }`}
+        aria-hidden="true"
+      >
+        {isSelected && (
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8.5L6.5 11.5L12.5 5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`w-[18px] h-[18px] rounded-full flex items-center justify-center shrink-0 transition-all ${
+        isSelected ? "border-2 border-[#6739B7] bg-white" : "border-2 border-[#D8DFE8] bg-white"
+      }`}
+      aria-hidden="true"
+    >
+      {isSelected && <div className="w-2 h-2 rounded-full bg-[#6739B7]" />}
+    </div>
+  );
+}
+
+export function OptionCard({
+  option,
+  isSelected,
+  onSelect,
+  layout = "grid-2",
+  selectionMode = "single",
+  isPendingAdvance = false,
+  disabled = false,
+}: OptionCardProps) {
+  const activeBorderClass = isSelected
+    ? isPendingAdvance
+      ? "bg-[#EFE4FF] border-2 border-[#6739B7] ring-3 ring-[#6739B7]/20 shadow-[0_4px_12px_rgba(103,57,183,0.16)] scale-[0.99]"
+      : "bg-[#F0E6FF] border-2 border-[#6739B7] shadow-[0_2px_10px_rgba(103,57,183,0.12)]"
+    : "bg-white border border-[#E2E8F0] hover:border-[#94A3B8] hover:shadow-xs";
+
+  const disabledClass = disabled && !isSelected ? "opacity-75 cursor-wait" : "cursor-pointer";
+
   if (layout === "grid-4") {
     const FaceComponent = renderFaceIcon(option.id);
 
@@ -38,31 +101,21 @@ export function OptionCard({ option, isSelected, onSelect, layout = "grid-2" }: 
       <button
         type="button"
         onClick={() => onSelect(option.id)}
-        className={`relative flex flex-col items-center justify-center pt-3 pb-2.5 sm:pt-5 sm:pb-4 px-2 sm:px-3 rounded-[14px] sm:rounded-[18px] transition-all duration-200 text-center cursor-pointer select-none min-h-[110px] sm:min-h-[150px] w-full ${
-          isSelected
-            ? "bg-[#F0E6FF] border-2 border-[#6739B7] shadow-[0_4px_16px_rgba(103,57,183,0.12)]"
-            : "bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] hover:shadow-sm"
-        }`}
+        disabled={disabled}
+        aria-pressed={isSelected}
+        data-option-id={option.id}
+        className={`relative flex flex-col items-center justify-center pt-3 pb-2.5 px-2.5 rounded-[14px] transition-all duration-200 text-center select-none min-h-[100px] sm:min-h-[118px] w-full ${activeBorderClass} ${disabledClass}`}
       >
-        {/* Top-Right Radio Indicator */}
-        <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
-          <div
-            className={`w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full flex items-center justify-center transition-all ${
-              isSelected ? "border-2 border-[#6739B7] bg-white" : "border-2 border-[#E2E8F0] bg-white"
-            }`}
-          >
-            {isSelected && <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#6739B7]" />}
-          </div>
+        <div className="absolute top-2 right-2">
+          <SelectionIndicator isSelected={isSelected} selectionMode={selectionMode} />
         </div>
 
-        {/* Expressive Face SVG */}
         <div className="flex items-center justify-center my-0.5 select-none">
           {FaceComponent || <span className="text-3xl sm:text-4xl">{option.icon}</span>}
         </div>
 
-        {/* Label */}
         <span
-          className="text-[13px] sm:text-[15px] font-bold text-[#0A1D3D] mt-1 sm:mt-2"
+          className="text-[14px] sm:text-[15px] font-semibold text-[#0A1D3D] mt-1"
           style={{ fontFamily: JAKARTA }}
         >
           {option.label}
@@ -76,99 +129,67 @@ export function OptionCard({ option, isSelected, onSelect, layout = "grid-2" }: 
       <button
         type="button"
         onClick={() => onSelect(option.id)}
-        className={`relative flex transition-all duration-200 cursor-pointer select-none w-full h-full ${
-          /* Mobile / tablet: clean horizontal row | Desktop (lg:): vertical card matching Figma */
-          "flex-row items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-3 min-h-[50px] sm:min-h-[54px] rounded-[14px]"
-        } lg:flex-col lg:items-center lg:justify-between lg:p-4 lg:min-h-[150px] lg:rounded-[18px] ${
-          isSelected
-            ? "bg-[#F0E6FF] border-2 border-[#6739B7] shadow-[0_4px_16px_rgba(103,57,183,0.15)]"
-            : "bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] hover:shadow-sm"
-        }`}
+        disabled={disabled}
+        aria-pressed={isSelected}
+        data-option-id={option.id}
+        className={`relative flex transition-all duration-200 select-none w-full flex-row items-center justify-between px-3 py-2.5 sm:px-3.5 min-h-[48px] rounded-[12px] lg:flex-col lg:items-center lg:justify-between lg:p-3.5 lg:min-h-[120px] lg:rounded-[14px] ${activeBorderClass} ${disabledClass}`}
       >
-        {/* Top-Right Radio Indicator on Desktop */}
         <div className="hidden lg:flex w-full justify-end">
-          <div
-            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all ${
-              isSelected ? "border-2 border-[#6739B7] bg-white" : "border-2 border-[#D8DFE8] bg-white"
-            }`}
-          >
-            {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-[#6739B7]" />}
-          </div>
+          <SelectionIndicator isSelected={isSelected} selectionMode={selectionMode} />
         </div>
 
-        {/* Content Container */}
-        <div className="flex items-center gap-2.5 sm:gap-3 pr-2 min-w-0 flex-1 lg:flex-col lg:items-center lg:justify-center lg:gap-2.5 lg:pr-0 lg:my-auto">
-          {/* Icon Box */}
+        <div className="flex items-center gap-2.5 sm:gap-3 pr-2 min-w-0 flex-1 lg:flex-col lg:items-center lg:justify-center lg:gap-2 lg:pr-0 lg:my-auto">
           <div
-            className={`w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] lg:w-[48px] lg:h-[48px] rounded-[10px] sm:rounded-[12px] lg:rounded-[14px] flex items-center justify-center text-base sm:text-lg lg:text-xl shrink-0 transition-colors ${
+            className={`w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] lg:w-[44px] lg:h-[44px] rounded-[10px] lg:rounded-[12px] flex items-center justify-center text-[18px] lg:text-[22px] shrink-0 transition-colors ${
               isSelected ? "bg-[#FD9D03] text-[#0A1D3D]" : "bg-[#EAF6FF] text-[#00668A]"
             }`}
           >
             {option.icon}
           </div>
 
-          {/* Option Label */}
           <span
-            className="text-[13px] sm:text-[14px] font-bold text-[#0A1D3D] leading-snug break-words min-w-0 text-left lg:text-center"
+            className="text-[14px] sm:text-[14.5px] lg:text-[15px] font-semibold text-[#0A1D3D] leading-snug break-words min-w-0 text-left lg:text-center"
             style={{ fontFamily: JAKARTA }}
           >
             {option.label}
           </span>
         </div>
 
-        {/* Radio Indicator on Mobile / Tablet */}
-        <div
-          className={`lg:hidden w-5 h-5 rounded-full flex items-center justify-center shrink-0 ml-2 transition-all ${
-            isSelected ? "border-2 border-[#6739B7] bg-white" : "border-2 border-[#D8DFE8] bg-white"
-          }`}
-        >
-          {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-[#6739B7]" />}
+        <div className="lg:hidden ml-2">
+          <SelectionIndicator isSelected={isSelected} selectionMode={selectionMode} />
         </div>
       </button>
     );
   }
 
-  // Default: Grid-2 horizontal row card matching phone view
   return (
     <button
       type="button"
       onClick={() => onSelect(option.id)}
-      className={`relative flex items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-[14px] transition-all duration-200 text-left cursor-pointer select-none w-full h-full min-h-[50px] sm:min-h-[54px] ${
-        isSelected
-          ? "bg-[#F0E6FF] border-2 border-[#6739B7] shadow-[0_2px_8px_rgba(103,57,183,0.12)]"
-          : "bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] hover:shadow-sm"
-      }`}
+      disabled={disabled}
+      aria-pressed={isSelected}
+      data-option-id={option.id}
+      className={`relative flex items-center justify-between px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-[12px] transition-all duration-200 text-left select-none w-full min-h-[48px] sm:min-h-[52px] ${activeBorderClass} ${disabledClass}`}
     >
       <div className="flex items-center gap-2.5 sm:gap-3 pr-2 min-w-0 flex-1">
-        {/* Icon Box */}
         <div
-          className={`w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] rounded-[10px] sm:rounded-[12px] flex items-center justify-center text-base sm:text-lg shrink-0 transition-colors ${
+          className={`w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] rounded-[10px] flex items-center justify-center text-[18px] sm:text-[20px] shrink-0 transition-colors ${
             isSelected ? "bg-[#FD9D03] text-[#0A1D3D]" : "bg-[#EAF6FF] text-[#00668A]"
           }`}
         >
           {option.icon}
         </div>
 
-        {/* Label */}
         <span
-          className="text-[13px] sm:text-[14px] font-bold text-[#0A1D3D] leading-snug break-words min-w-0 flex-1 text-left"
-          style={{
-            fontFamily: JAKARTA,
-            fontWeight: 700,
-            letterSpacing: "0%",
-          }}
+          className="text-[14px] sm:text-[15px] font-semibold text-[#0A1D3D] leading-snug break-words min-w-0 flex-1 text-left"
+          style={{ fontFamily: JAKARTA }}
         >
           {option.label}
         </span>
       </div>
 
-      {/* Right Radio Indicator */}
-      <div
-        className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ml-2 transition-all ${
-          isSelected ? "border-2 border-[#6739B7] bg-white" : "border-2 border-[#D8DFE8] bg-white"
-        }`}
-      >
-        {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-[#6739B7]" />}
+      <div className="ml-2">
+        <SelectionIndicator isSelected={isSelected} selectionMode={selectionMode} />
       </div>
     </button>
   );

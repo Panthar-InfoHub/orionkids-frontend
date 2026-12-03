@@ -36,7 +36,7 @@ export function ChildJourneySection() {
   return (
     <section
       id="child-journey-section"
-      className="relative w-full bg-[#F3EBFF] py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-[60px] select-none scroll-mt-0 overflow-x-hidden"
+      className="relative w-full bg-home-bg-primary text-home-text-primary py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-[60px] select-none scroll-mt-0 overflow-x-hidden"
     >
       {/* Floating Explorer Robot */}
       <div
@@ -80,7 +80,7 @@ export function ChildJourneySection() {
 
             {/* Headline */}
             <h2
-              className="text-[#0A1D3D] tracking-[-1px] text-left text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] font-[800] leading-tight flex flex-wrap sm:flex-nowrap items-center gap-2"
+              className="text-[#24324A] tracking-[-1px] text-left text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] font-[800] leading-tight flex flex-wrap sm:flex-nowrap items-center gap-2"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
               }}
@@ -90,7 +90,7 @@ export function ChildJourneySection() {
 
             {/* Subtitle */}
             <p
-              className="text-[#526176] text-left text-xs sm:text-[13.5px] lg:text-[14.5px] leading-snug"
+              className="text-[#62666D] text-left text-xs sm:text-[13.5px] lg:text-[14.5px] leading-snug"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                 fontWeight: 400,
@@ -103,7 +103,7 @@ export function ChildJourneySection() {
           {/* Top Right Label & Mobile Robot */}
           <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto self-start sm:self-end">
             <span
-              className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#526176] pb-1 whitespace-nowrap"
+              className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#62666D] pb-1 whitespace-nowrap"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
               }}
@@ -146,7 +146,7 @@ export function ChildJourneySection() {
                 top: 0,
                 left: 0,
               }}
-              className="bg-[#FFFDF7] rounded-[32px] border-2 border-[#0A1D3D] shadow-[4px_6px_0px_0px_#0A1D3D] overflow-hidden select-none"
+              className="bg-home-bg-card rounded-[32px] border-2 border-[#24324A] shadow-[4px_6px_0px_0px_#24324A] overflow-hidden select-none"
             >
               {/* Decorative Background Sparkles */}
               <span className="absolute top-5 left-1/3 text-yellow-400 text-sm select-none pointer-events-none">⭐</span>
@@ -425,7 +425,7 @@ export function ChildJourneySection() {
 
         {/* ================= SMALL SCREEN VERTICAL BOARD (< 1024px) ================= */}
         <div className="block lg:hidden w-full max-w-[680px] mx-auto mt-2">
-          <div className="relative bg-[#FFFDF7] rounded-[24px] sm:rounded-[32px] border-2 border-[#0A1D3D] shadow-[4px_6px_0px_0px_#0A1D3D] p-4 sm:p-7 overflow-hidden select-none">
+          <div className="relative bg-home-bg-card rounded-[24px] sm:rounded-[32px] border-2 border-[#24324A] shadow-[4px_6px_0px_0px_#24324A] p-4 sm:p-7 overflow-hidden select-none">
 
             {/* Decorative Background Sparkles */}
             <span className="absolute top-4 right-5 text-yellow-400 text-sm select-none pointer-events-none">⭐</span>

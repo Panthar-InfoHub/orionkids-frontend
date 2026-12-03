@@ -44,7 +44,7 @@ export function FaqSection() {
   return (
     <section
       id="faq-section"
-      className="relative w-full bg-white text-[#0A1D3D] pt-14 sm:pt-16 lg:pt-[72px] pb-8 sm:pb-10 lg:pb-12 px-4 sm:px-8 lg:px-[88px] overflow-hidden select-none scroll-mt-16"
+      className="relative w-full bg-home-bg-primary text-home-text-primary pt-14 sm:pt-16 lg:pt-[72px] pb-8 sm:pb-10 lg:pb-12 px-4 sm:px-8 lg:px-[88px] overflow-hidden select-none scroll-mt-16"
     >
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -54,7 +54,7 @@ export function FaqSection() {
             
             {/* Top Pill Badge */}
             <div
-              className="inline-flex items-center gap-1.5 px-[14px] py-[5px] bg-[#FFD028] text-[#0A1D3D] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_0px_#0A1D3D] mb-5 transform rotate-[-1deg] hover:rotate-0 transition-transform cursor-default select-none"
+              className="inline-flex items-center gap-1.5 px-[14px] py-[5px] bg-[#FFD85E] text-[#24324A] rounded-full border-2 border-[#24324A] shadow-[2px_2px_0px_0px_#24324A] mb-5 transform rotate-[-1deg] hover:rotate-0 transition-transform cursor-default select-none"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                 fontWeight: 800,
@@ -70,7 +70,7 @@ export function FaqSection() {
 
             {/* Main Headline */}
             <h2
-              className="text-[#0A1D3D] mb-4 text-left"
+              className="text-[#24324A] mb-4 text-left"
               style={{
                 fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                 fontWeight: 800,
@@ -86,7 +86,7 @@ export function FaqSection() {
 
             {/* Subtext Paragraph */}
             <p
-              className="text-[#526176] text-left max-w-[390px]"
+              className="text-[#62666D] text-left max-w-[390px]"
               style={{
                 fontFamily: "var(--font-inter), 'Inter', sans-serif",
                 fontWeight: 400, 
@@ -121,7 +121,7 @@ export function FaqSection() {
                   key={index}
                   className={`flex flex-col text-left ${
                     index !== FAQ_ITEMS.length - 1
-                      ? "border-b border-[#E2E8F0] pb-6 mb-6"
+                      ? "border-b border-home-border-soft pb-6 mb-6"
                       : "pb-2"
                   }`}
                 >
@@ -133,16 +133,16 @@ export function FaqSection() {
                     className="w-full min-h-[44px] py-1 flex items-start gap-3.5 text-left cursor-pointer group focus:outline-none"
                   >
                     <span
-                      className="flex-shrink-0 mt-0.5 text-[#0A1D3D] transition-transform duration-300 ease-in-out"
+                      className="flex-shrink-0 mt-0.5 text-[#24324A] transition-transform duration-300 ease-in-out"
                       style={{
                         transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
                       }}
                     >
-                      <Plus className="w-5 h-5 text-[#0A1D3D]" strokeWidth={2.2} />
+                      <Plus className="w-5 h-5 text-[#24324A]" strokeWidth={2.2} />
                     </span>
 
                     <h3
-                      className="text-[#0A1D3D] group-hover:opacity-85 transition-opacity"
+                      className="text-[#24324A] group-hover:opacity-85 transition-opacity"
                       style={{
                         fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                         fontWeight: 700,
@@ -165,7 +165,7 @@ export function FaqSection() {
                   >
                     <div className="overflow-hidden pl-[34px]">
                       <p
-                        className="text-[#526176]"
+                        className="text-[#62666D]"
                         style={{
                           fontFamily: "var(--font-inter), 'Inter', sans-serif",
                           fontWeight: 400,

@@ -56,7 +56,7 @@ export function CtaBannerSection() {
 
           <div className="absolute top-6 lg:top-12 left-1/2 -translate-x-1/2 lg:ml-[76px] z-30">
             <div
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-[7px] sm:py-0 sm:h-8 bg-[#D8F3FF] text-[#0A1D3D] rounded-[16px] border-2 border-[#0A1D3D] shadow-[4px_4px_0px_0px_#0A1D3D] -rotate-1 hover:rotate-0 transition-transform cursor-default whitespace-nowrap text-[11px] sm:text-[13px]"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-[7px] sm:py-0 sm:h-8 bg-[#BFE5F2] text-[#24324A] rounded-[16px] border-2 border-[#24324A] shadow-[4px_4px_0px_0px_#24324A] -rotate-1 hover:rotate-0 transition-transform cursor-default whitespace-nowrap text-[11px] sm:text-[13px]"
               style={{
                 fontFamily: JAKARTA,
                 fontWeight: 800,
@@ -107,7 +107,7 @@ export function CtaBannerSection() {
             <div className="shrink-0 flex items-center w-full lg:w-auto min-[1400px]:mr-14">
               <button
                 type="button"
-                className="w-full sm:w-[304px] h-[54px] rounded-[16px] bg-[#FFD028] text-[#0A1D3D] text-sm shadow-[5px_5px_0px_0px_#0A1D3D] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_#0A1D3D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0px_0px_#0A1D3D] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                className="w-full sm:w-[304px] h-[54px] rounded-[16px] bg-[#FFD85E] text-[#24324A] text-sm shadow-[5px_5px_0px_0px_#24324A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_#24324A] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0px_0px_#24324A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
                 style={{ fontFamily: JAKARTA, fontWeight: 800 }}
               >
                 <span>Request a demo</span>

@@ -75,7 +75,7 @@ export function SharedUnderstandingSection() {
   return (
     <section
       id="shared-understanding-section"
-      className="relative w-full bg-[#E6F0FF] text-[#0A1D3D] pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-8 select-none scroll-mt-16"
+      className="relative w-full bg-home-bg-secondary text-home-text-primary pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-8 select-none scroll-mt-16"
     >
       {/* Robot Mascot Anchored Directly on the Section Border (Half in Everyday Support, Half in Shared Understanding) */}
       <div className="absolute top-0 left-0 right-0 z-20 pointer-events-none select-none">
@@ -146,17 +146,17 @@ export function SharedUnderstandingSection() {
         </div>
       </div>
 
-      {/* Soft ambient corner glows (#FFF6D9) matching Figma layout */}
+      {/* Soft ambient corner glows matching warm sand theme */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        <div className="absolute -top-24 -right-24 w-[460px] h-[360px] rounded-full bg-[#FFF6D9] blur-3xl opacity-70" />
-        <div className="absolute -bottom-24 -left-24 w-[460px] h-[360px] rounded-full bg-[#FFF6D9] blur-3xl opacity-70" />
+        <div className="absolute -top-24 -right-24 w-[460px] h-[360px] rounded-full bg-[#FFFCF6] blur-3xl opacity-75" />
+        <div className="absolute -bottom-24 -left-24 w-[460px] h-[360px] rounded-full bg-[#FFFCF6] blur-3xl opacity-75" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1224px] mx-auto flex flex-col gap-6 lg:gap-8">
         {/* ================= HEADER ROW ================= */}
         <div className="flex flex-col gap-2.5 sm:gap-3 text-left w-full pt-1 sm:pt-2">
           <span
-            className="text-[11px] sm:text-xs font-black tracking-[1.2px] uppercase text-[#0A1D3D]/80"
+            className="text-[11px] sm:text-xs font-black tracking-[1.2px] uppercase text-[#24324A]/80"
             style={{ fontFamily: JAKARTA, lineHeight: "100%" }}
           >
             SCHOOL AND FAMILY PATHWAYS
@@ -164,7 +164,7 @@ export function SharedUnderstandingSection() {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h2
-              className="text-2xl sm:text-3xl lg:text-[38px] font-[800] text-[#0A1D3D] tracking-[-0.8px] flex items-center gap-2.5"
+              className="text-2xl sm:text-3xl lg:text-[38px] font-[800] text-[#24324A] tracking-[-0.8px] flex items-center gap-2.5"
               style={{ fontFamily: JAKARTA, lineHeight: "115%" }}
             >
               <span>One Child, A Shared Understanding</span>
@@ -172,7 +172,7 @@ export function SharedUnderstandingSection() {
             </h2>
 
             <div
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white text-[#0A1D3D] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_0px_#0A1D3D] hover:scale-105 transition-transform cursor-default whitespace-nowrap self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#FFFCF6] text-[#24324A] rounded-full border-2 border-[#24324A] shadow-[2px_2px_0px_0px_#24324A] hover:scale-105 transition-transform cursor-default whitespace-nowrap self-start sm:self-auto"
               style={{
                 fontFamily: JAKARTA,
                 fontWeight: 800,

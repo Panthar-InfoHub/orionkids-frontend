@@ -107,10 +107,10 @@ export function ConstellationSection() {
             
             {/* Top Pill Badge */}
             <div
-              className="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 bg-[#FFD028] text-[#0A1D3D] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_0px_#0A1D3D] mb-3 select-none hover:scale-105 transition-transform"
+              className="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 bg-[#FFD85E] text-[#24324A] rounded-full border-2 border-[#0A1D3D] shadow-[2px_2px_0px_0px_#0A1D3D] mb-3 select-none hover:scale-105 transition-transform"
             >
-              <div className="w-5 h-5 rounded-full bg-[#0A1D3D] flex items-center justify-center shrink-0">
-                <StarIcon size={12} strokeColor="#FFD028" strokeWidth={2} />
+              <div className="w-5 h-5 rounded-full bg-[#24324A] flex items-center justify-center shrink-0">
+                <StarIcon size={12} strokeColor="#FFD85E" strokeWidth={2} />
               </div>
               <span
                 className="text-[11px] sm:text-[11.5px] font-black tracking-wider uppercase flex items-center gap-1.5"
@@ -195,10 +195,10 @@ export function ConstellationSection() {
             </div>
 
             {/* Bottom Learning Profile Callout Card (Single-line or wrap gracefully) */}
-            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2 bg-[#EBF8FF] text-[#0A1D3D] rounded-2xl border-2 border-[#FFFFFF] shadow-[2px_2px_0px_0px_#FFFFFF] select-none max-w-full">
+            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2 bg-[#FFFCF6] text-[#24324A] rounded-2xl border-2 border-[#FFFFFF] shadow-[2px_2px_0px_0px_#FFFFFF] select-none max-w-full">
               <span className="text-base select-none shrink-0">⭐</span>
               <p
-                className="text-[11.5px] sm:text-[13px] font-bold text-[#0A1D3D] leading-snug"
+                className="text-[11.5px] sm:text-[13px] font-bold text-[#24324A] leading-snug"
                 style={{
                   fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
                 }}

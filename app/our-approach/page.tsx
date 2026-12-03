@@ -4,7 +4,7 @@ import { ApproachHeroSection } from "@/components/our-approach/approach-hero-sec
 import { CycleSection } from "@/components/our-approach/cycle-section";
 import { DimensionsSection } from "@/components/our-approach/dimensions-section";
 import { EthicalFoundationSection } from "@/components/our-approach/ethical-foundation-section";
-import { ApproachCtaSection } from "@/components/our-approach/approach-cta-section";
+import { PsychologyResearchSection } from "@/components/our-approach/psychology-research-section";
 import { FooterSection } from "@/components/layout/footer-section";
 
 import { PageCurtain } from "@/components/layout/page-curtain";
@@ -24,7 +24,7 @@ export default function OurApproachPage() {
         <CycleSection />
         <DimensionsSection />
         <EthicalFoundationSection />
-        <ApproachCtaSection />
+        <PsychologyResearchSection />
       </PageCurtain>
       <FooterSection />
     </main>

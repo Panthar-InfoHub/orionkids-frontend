@@ -1,15 +1,27 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { WARM_UP_QUESTIONS } from "@/components/warm-up/warm-up-data";
 import { WarmUpHeader } from "@/components/warm-up/warm-up-header";
 import { WarmUpSidebar } from "@/components/warm-up/warm-up-sidebar";
 import { OptionCard } from "@/components/warm-up/option-card";
 import { StroopIntroCard } from "@/components/warm-up/stroop-intro-card";
+import { WarmUpQuestionGraphic } from "@/components/warm-up/warm-up-question-graphic";
 import { submitWarmUpAnswers } from "@/lib/api/warmup";
 import { fetchCurrentUserProfile, getRouteForUserProfile } from "@/lib/api/auth";
 import { setActiveChildId, getActiveChildId } from "@/lib/api/children";
+import {
+  WARM_UP_AUTO_ADVANCE_DELAY_MS,
+  advanceWarmUpStep,
+  getWarmUpDraftStorageKey,
+  isAnswerValidForQuestion,
+  parseMultiChoiceValues,
+  reconcileWarmUpSessionDraft,
+  shouldAutoAdvanceQuestion,
+  toggleMultiChoiceValue,
+} from "@/lib/utils/warm-up-progression";
 
 const JAKARTA = "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif";
 const LORA = "var(--font-lora), 'Lora', Georgia, serif";
@@ -19,6 +31,7 @@ function WarmUpContent() {
   const searchParams = useSearchParams();
   const paramSessionId = searchParams.get("sessionId");
   const paramChildId = searchParams.get("childId");
+  const prefersReducedMotion = useReducedMotion();
 
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -27,6 +40,27 @@ function WarmUpContent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isVerifying, setIsVerifying] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [pendingOptionId, setPendingOptionId] = useState<string | null>(null);
+  const [draftStorageKey, setDraftStorageKey] = useState<string | null>(null);
+
+  const isAdvancingRef = useRef(false);
+  const autoAdvanceTimerRef = useRef<number | null>(null);
+  const hasHydratedDraftRef = useRef(false);
+
+  const clearPendingAutoAdvance = useCallback(() => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    isAdvancingRef.current = false;
+    setPendingOptionId(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearPendingAutoAdvance();
+    };
+  }, [clearPendingAutoAdvance]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -51,6 +85,7 @@ function WarmUpContent() {
         const targetChildId = paramChildId || getActiveChildId() || undefined;
         const { fetchCurrentSession } = await import("@/lib/api/session");
         const currentSession = await fetchCurrentSession(targetChildId);
+        if (isCancelled) return;
 
         // If this specific session is already past warm-up, route forward
         if (currentSession && currentSession.isWarmUpCompleted && currentSession.currentStage !== "WARM_UP") {
@@ -67,6 +102,21 @@ function WarmUpContent() {
           return;
         }
 
+        const scopeKey = getWarmUpDraftStorageKey(
+          paramSessionId || currentSession?.id || targetChildId
+        );
+        try {
+          const rawDraft = window.sessionStorage.getItem(scopeKey);
+          const restored = reconcileWarmUpSessionDraft(rawDraft, WARM_UP_QUESTIONS);
+          if (Object.keys(restored.answers).length > 0 || restored.currentStep > 0) {
+            setAnswers(restored.answers);
+            setCurrentStep(restored.currentStep);
+          }
+        } catch {
+          // Ignore storage access issues cleanly
+        }
+        hasHydratedDraftRef.current = true;
+        setDraftStorageKey(scopeKey);
         setIsVerifying(false);
       } catch {
         router.replace("/login?redirect=/warm-up");
@@ -78,27 +128,105 @@ function WarmUpContent() {
     };
   }, [router, paramChildId, paramSessionId]);
 
+  useEffect(() => {
+    if (!hasHydratedDraftRef.current || !draftStorageKey) return;
+    try {
+      window.sessionStorage.setItem(
+        draftStorageKey,
+        JSON.stringify({ currentStep, answers })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [answers, currentStep, draftStorageKey]);
+
   const totalSteps = WARM_UP_QUESTIONS.length;
   const currentQuestion = WARM_UP_QUESTIONS[currentStep];
   const isLastStep = currentStep === totalSteps - 1;
   const selectedAnswer = answers[currentQuestion.id] || "";
+  const isAnswerValid = isAnswerValidForQuestion(currentQuestion, selectedAnswer);
+  const autoAdvanceEnabled = shouldAutoAdvanceQuestion(currentQuestion.questionType);
+  const multiSelectedValues =
+    currentQuestion.questionType === "multi-choice"
+      ? new Set(parseMultiChoiceValues(selectedAnswer))
+      : null;
 
   const handleSelectOption = (optionId: string) => {
+    if (isAdvancingRef.current || isSubmitting || isCompleted) {
+      return;
+    }
+
+    if (currentQuestion.questionType === "multi-choice") {
+      const toggled = toggleMultiChoiceValue(answers[currentQuestion.id], optionId);
+      setAnswers((prev) => ({
+        ...prev,
+        [currentQuestion.id]: toggled,
+      }));
+      return;
+    }
+
+    if (!isAnswerValidForQuestion(currentQuestion, optionId)) {
+      return;
+    }
+
     setAnswers((prev) => ({
       ...prev,
       [currentQuestion.id]: optionId,
     }));
+
+    const stepResult = advanceWarmUpStep(
+      currentStep,
+      totalSteps,
+      currentQuestion,
+      optionId,
+      isCompleted
+    );
+
+    if (autoAdvanceEnabled && stepResult.moved) {
+      clearPendingAutoAdvance();
+      isAdvancingRef.current = true;
+      setPendingOptionId(optionId);
+
+      const delayMs = prefersReducedMotion ? 100 : WARM_UP_AUTO_ADVANCE_DELAY_MS;
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        autoAdvanceTimerRef.current = null;
+        isAdvancingRef.current = false;
+        setPendingOptionId(null);
+        setCurrentStep(stepResult.nextStep);
+        if (stepResult.nextIsCompleted) {
+          setIsCompleted(true);
+        }
+      }, delayMs);
+    }
+  };
+
+  const handleTextAnswerChange = (value: string) => {
+    clearPendingAutoAdvance();
+    setAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: value,
+    }));
   };
 
   const handleNext = () => {
-    if (currentStep < totalSteps - 1) {
-      setCurrentStep((prev) => prev + 1);
-    } else {
+    if (isAdvancingRef.current || isSubmitting) return;
+    const stepResult = advanceWarmUpStep(
+      currentStep,
+      totalSteps,
+      currentQuestion,
+      selectedAnswer,
+      isCompleted
+    );
+    if (!stepResult.moved) return;
+
+    setCurrentStep(stepResult.nextStep);
+    if (stepResult.nextIsCompleted) {
       setIsCompleted(true);
     }
   };
 
   const handleBack = () => {
+    clearPendingAutoAdvance();
     if (currentStep > 0) {
       setCurrentStep((prev) => prev - 1);
     } else {
@@ -107,6 +235,7 @@ function WarmUpContent() {
   };
 
   const handleStartStroopGame = async () => {
+    clearPendingAutoAdvance();
     setIsSubmitting(true);
     setErrorMessage(null);
     try {
@@ -127,6 +256,14 @@ function WarmUpContent() {
 
       if (!response.success) {
         throw new Error(response.message || "Failed to persist warm-up answers.");
+      }
+
+      if (draftStorageKey) {
+        try {
+          window.sessionStorage.removeItem(draftStorageKey);
+        } catch {
+          // Ignore storage errors
+        }
       }
 
       const targetSessionId = response.sessionId || resolvedSessionId;
@@ -167,8 +304,8 @@ function WarmUpContent() {
         isCompleted={isCompleted}
       />
 
-      {/* 2. Main Content Area: Standard 2-column layout matching other pages */}
-      <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-[88px] py-3 sm:py-4 lg:py-4 flex-1 flex flex-col md:flex-row items-start justify-between gap-6 lg:gap-[28px]">
+      {/* 2. Main Content Area */}
+      <main className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 py-2.5 sm:py-3.5 flex-1 flex flex-col md:flex-row items-start justify-between gap-4 lg:gap-6">
         {/* Left Column: Sidebar with Mascot */}
         <WarmUpSidebar
           tag={
@@ -230,7 +367,7 @@ function WarmUpContent() {
 
         {/* Right Column: Question Card or Stroop Intro Screen */}
         {isCompleted ? (
-          <div className="w-full md:max-w-[916px] flex-1 flex flex-col gap-3">
+          <div className="w-full md:max-w-[940px] flex-1 flex flex-col gap-3">
             {errorMessage && (
               <div className="p-4 rounded-xl bg-rose-50 border-2 border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between">
                 <span>{errorMessage}</span>
@@ -244,184 +381,233 @@ function WarmUpContent() {
               </div>
             )}
             <StroopIntroCard
-              onBack={() => setIsCompleted(false)}
-              onPause={() => setIsPauseModalOpen(true)}
+              onBack={() => {
+                clearPendingAutoAdvance();
+                setIsCompleted(false);
+              }}
+              onPause={() => {
+                clearPendingAutoAdvance();
+                setIsPauseModalOpen(true);
+              }}
               onStartGame={handleStartStroopGame}
               isLoading={isSubmitting}
             />
           </div>
         ) : (
-          <div className="w-full md:max-w-[916px] flex-1 bg-white rounded-[20px] sm:rounded-[24px] border border-[#E2E8F0] shadow-[0_8px_30px_rgba(10,29,61,0.03)] p-4 sm:p-5 lg:p-6 flex flex-col justify-between min-h-[440px] lg:min-h-[480px] gap-3 sm:gap-4">
-            <div className="flex flex-col flex-1 h-full justify-between gap-3 sm:gap-4">
-              {/* Question Header */}
-              <div className="flex flex-col gap-[4px] sm:gap-[6px]">
-                {/* Content: A LITTLE ABOUT YOU, Plus Jakarta Sans, 800 ExtraBold, 11px, 100% line height, 100% letter spacing, #526176 */}
-                <span
-                  style={{
-                    fontFamily: JAKARTA,
-                    fontWeight: 800,
-                    fontSize: "10.5px",
-                    lineHeight: "100%",
-                    letterSpacing: "1px",
-                    color: "#526176",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  A LITTLE ABOUT YOU
-                </span>
-
-                {/* Question: Lora, 700 Bold, 26px, 125% line height, -0.6px letter spacing */}
-                <h2
-                  className="text-[20px] sm:text-[24px] lg:text-[26px]"
-                  style={{
-                    fontFamily: LORA,
-                    fontWeight: 700,
-                    lineHeight: "120%",
-                    letterSpacing: "-0.5px",
-                    color: "#0A1D3D",
-                  }}
-                >
-                  {currentQuestion.question}
-                </h2>
-
-                {/* Subtitle: Plus Jakarta Sans, 400 Regular, 13.5px */}
-                <p
-                  className="text-[13px] sm:text-[13.5px]"
-                  style={{
-                    fontFamily: JAKARTA,
-                    fontWeight: 400,
-                    lineHeight: "140%",
-                    letterSpacing: "0%",
-                    color: "#526176",
-                  }}
-                >
-                  {currentQuestion.subtitle}
-                </p>
-              </div>
-
-              {/* Options Container: 2-column grid on desktop (lg:) matching Figma, 1-column on mobile & tablet */}
-              <div
-                className={`w-full max-w-[852px] my-auto ${
-                  currentQuestion.layout === "grid-4"
-                    ? "grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5"
-                    : currentQuestion.layout === "grid-3"
-                    ? "grid grid-cols-1 lg:grid-cols-3 gap-2 sm:gap-2.5"
-                    : "grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5"
-                }`}
+          <div className="w-full md:max-w-[940px] flex-1 bg-white rounded-[18px] sm:rounded-[20px] border border-[#E2E8F0] shadow-[0_6px_24px_rgba(10,29,61,0.03)] p-3.5 sm:p-5 flex flex-col justify-between gap-3 sm:gap-3.5 overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={currentQuestion.id}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: prefersReducedMotion ? 0.08 : 0.2, ease: "easeOut" }}
+                className="flex flex-col flex-1 justify-between gap-3 sm:gap-3.5"
               >
-                {currentQuestion.options.map((option) => (
-                  <OptionCard
-                    key={option.id}
-                    option={option}
-                    isSelected={selectedAnswer === option.id}
-                    onSelect={handleSelectOption}
-                    layout={currentQuestion.layout}
-                  />
-                ))}
-              </div>
-
-              {/* Bottom Area: Pinned to bottom so buttons never shift position between steps */}
-              <div className="flex flex-col gap-2 sm:gap-2.5 mt-auto pt-1">
-                {/* Helper Micro-text */}
-                <p
-                  style={{
-                    fontFamily: JAKARTA,
-                    fontWeight: 400,
-                    fontSize: "12px",
-                    lineHeight: "140%",
-                    color: "#526176",
-                  }}
-                >
-                  {currentQuestion.helperText}
-                </p>
-
-                {/* Navigation Controls: Back Button & Next / Finish Actions */}
-                <div className="pt-1 flex items-center justify-between gap-3">
-                  {/* Back Button */}
-                  <button
-                    type="button"
-                    onClick={handleBack}
-                    className="inline-flex items-center justify-center gap-2 sm:gap-[10px] h-[40px] sm:h-[46px] px-4 sm:px-[20px] rounded-[12px] border border-[#0A1D3D] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none"
-                    style={{
-                      fontFamily: JAKARTA,
-                      fontWeight: 800,
-                      fontSize: "13.5px",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                    }}
-                  >
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#0A1D3D"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M19 12H5M12 19l-7-7 7-7" />
-                    </svg>
-                    <span>Back</span>
-                  </button>
-
-                  {/* Right Actions: Take a pause & Finish/Continue */}
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    {/* Take a pause button on Step 6 */}
-                    {isLastStep && (
-                      <button
-                        type="button"
-                        onClick={() => setIsPauseModalOpen(true)}
-                        className="inline-flex items-center justify-center h-[40px] sm:h-[46px] px-3 sm:px-[18px] rounded-[12px] border border-[#D8DFE8] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none font-bold text-[13px] sm:text-[14px]"
+                {/* Question Header + Compact Balanced Visual */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 lg:gap-6">
+                  <div className="flex flex-col gap-1.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="text-[12px] font-bold tracking-[0.7px] text-[#526176] uppercase"
                         style={{ fontFamily: JAKARTA }}
                       >
-                        Take a pause
-                      </button>
-                    )}
+                        A LITTLE ABOUT YOU
+                      </span>
 
-                    {/* Continue Button / Finish warm-up Button */}
+                      {autoAdvanceEnabled && (
+                        <span
+                          className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#EAF6FF] text-[#00668A] text-[12px] font-medium"
+                          style={{ fontFamily: JAKARTA }}
+                        >
+                          Tap an answer to continue
+                        </span>
+                      )}
+                    </div>
+
+                    <h2
+                      className="text-[19px] sm:text-[21px] lg:text-[24px] font-bold leading-[1.24] tracking-[-0.4px] text-[#0A1D3D]"
+                      style={{ fontFamily: LORA }}
+                    >
+                      {currentQuestion.question}
+                    </h2>
+
+                    <p
+                      className="text-[13.5px] sm:text-[14px] lg:text-[15px] leading-[1.45] text-[#526176]"
+                      style={{ fontFamily: JAKARTA }}
+                    >
+                      {currentQuestion.subtitle}
+                    </p>
+
+                    {(pendingOptionId !== null || selectedAnswer) && (
+                      <div className="pt-0.5 flex items-center" aria-live="polite">
+                        {pendingOptionId !== null ? (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAF7EF] text-[#0F5132] text-[12px] font-semibold"
+                            style={{ fontFamily: JAKARTA }}
+                          >
+                            <span className="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                            Saved! Moving ahead...
+                          </span>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F0E6FF] text-[#5B21B6] text-[12px] font-semibold"
+                            style={{ fontFamily: JAKARTA }}
+                          >
+                            Previously chosen answer kept
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Balanced Compact Warm-Up Graphic */}
+                  <WarmUpQuestionGraphic
+                    graphic={currentQuestion.graphic}
+                    stepNumber={currentQuestion.stepNumber}
+                    totalSteps={totalSteps}
+                  />
+                </div>
+
+                {/* Options or Text Container */}
+                {currentQuestion.questionType === "text" ? (
+                  <div className="w-full max-w-[880px]">
+                    <label
+                      htmlFor={`warmup-text-${currentQuestion.id}`}
+                      className="sr-only"
+                    >
+                      {currentQuestion.question}
+                    </label>
+                    <input
+                      id={`warmup-text-${currentQuestion.id}`}
+                      type="text"
+                      value={selectedAnswer}
+                      onChange={(e) => handleTextAnswerChange(e.target.value)}
+                      placeholder="Type your answer here..."
+                      className="w-full rounded-[12px] border border-[#E2E8F0] focus:border-[#6739B7] focus:outline-none px-3.5 py-2.5 text-[14px] sm:text-[15px] font-medium text-[#0A1D3D] bg-white"
+                      style={{ fontFamily: JAKARTA }}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`w-full max-w-[880px] ${
+                      currentQuestion.layout === "grid-4"
+                        ? "grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5"
+                        : currentQuestion.layout === "grid-3"
+                        ? "grid grid-cols-1 lg:grid-cols-3 gap-2 sm:gap-2.5"
+                        : "grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5"
+                    }`}
+                  >
+                    {currentQuestion.options.map((option) => {
+                      const isOptionSelected =
+                        multiSelectedValues !== null
+                          ? multiSelectedValues.has(option.id)
+                          : selectedAnswer === option.id;
+
+                      return (
+                        <OptionCard
+                          key={option.id}
+                          option={option}
+                          isSelected={isOptionSelected}
+                          onSelect={handleSelectOption}
+                          layout={currentQuestion.layout}
+                          selectionMode={
+                            currentQuestion.questionType === "multi-choice"
+                              ? "multi"
+                              : "single"
+                          }
+                          isPendingAdvance={pendingOptionId === option.id}
+                          disabled={pendingOptionId !== null}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Bottom Area */}
+                <div className="flex flex-col gap-2 pt-0.5">
+                  <p
+                    className="text-[12px] sm:text-[12.5px] leading-[1.4] text-[#526176]"
+                    style={{ fontFamily: JAKARTA }}
+                  >
+                    {currentQuestion.helperText}
+                  </p>
+
+                  {/* Compact Navigation Controls */}
+                  <div className="pt-0.5 flex items-center justify-between gap-2.5">
                     <button
                       type="button"
-                      onClick={handleNext}
-                      disabled={!selectedAnswer}
-                      className={`inline-flex items-center justify-center gap-2 sm:gap-[10px] h-[40px] sm:h-[46px] px-4 sm:px-[22px] rounded-[12px] border-2 border-[#0A1D3D] transition-all select-none ${
-                        selectedAnswer
-                          ? "bg-[#FFD028] text-[#0A1D3D] shadow-[2px_2px_0px_#0A1D3D] hover:-translate-y-0.5 cursor-pointer"
-                          : "bg-[#E2E8F0] text-[#94A3B8] border-transparent cursor-not-allowed"
-                      }`}
-                      style={{
-                        fontFamily: JAKARTA,
-                        fontWeight: 800,
-                        fontSize: "13.5px",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                      }}
+                      onClick={handleBack}
+                      className="inline-flex items-center justify-center gap-1.5 h-[38px] sm:h-[40px] px-3.5 sm:px-4 rounded-[10px] border border-[#0A1D3D] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none text-[13px] font-semibold"
+                      style={{ fontFamily: JAKARTA }}
                     >
-                      <span>{isLastStep ? "Finish warm-up" : "Continue"}</span>
                       <svg
-                        width="16"
-                        height="16"
+                        width="14"
+                        height="14"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
+                        stroke="#0A1D3D"
+                        strokeWidth="2.4"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       >
-                        <path d="M5 12h14M12 5l7 7-7 7" />
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
                       </svg>
+                      <span>Back</span>
                     </button>
+
+                    <div className="flex items-center gap-2">
+                      {isLastStep && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            clearPendingAutoAdvance();
+                            setIsPauseModalOpen(true);
+                          }}
+                          className="inline-flex items-center justify-center h-[38px] sm:h-[40px] px-3 sm:px-4 rounded-[10px] border border-[#D8DFE8] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none font-semibold text-[13px]"
+                          style={{ fontFamily: JAKARTA }}
+                        >
+                          Take a pause
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        disabled={!isAnswerValid || pendingOptionId !== null}
+                        className={`inline-flex items-center justify-center gap-1.5 h-[38px] sm:h-[40px] px-4 rounded-[10px] border-2 transition-all select-none text-[13px] font-bold ${
+                          isAnswerValid && pendingOptionId === null
+                            ? "border-[#0A1D3D] bg-[#FFD028] text-[#0A1D3D] shadow-[2px_2px_0px_#0A1D3D] hover:-translate-y-0.5 cursor-pointer"
+                            : "bg-[#E2E8F0] text-[#94A3B8] border-transparent cursor-not-allowed"
+                        }`}
+                        style={{ fontFamily: JAKARTA }}
+                      >
+                        <span>{isLastStep ? "Finish warm-up" : "Continue"}</span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         )}
       </main>
 
-      {/* 3. Bottom Footer */}
+      {/* 3. Compact Bottom Footer */}
       <footer className="w-full border-t border-[#D8DFE8] bg-transparent">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-[88px] py-3 sm:py-3.5 min-h-[44px] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 py-2 sm:py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5">
           <p
             style={{
               fontFamily: JAKARTA,

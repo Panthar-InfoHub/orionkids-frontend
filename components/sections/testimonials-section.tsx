@@ -9,7 +9,7 @@ const TESTIMONIALS = [
       '"OrionKids changed how our teachers view learner differences. We can now identify working memory blocks early without labeling children."',
     author: "Dr. Anuradha Sen",
     role: "School Principal, New Delhi",
-    bg: "bg-[#D8F3FF]/80",
+    bg: "bg-[#FFFCF6]",
   },
   {
     stars: 5,
@@ -17,7 +17,7 @@ const TESTIMONIALS = [
       '"My 8-year-old son looks forward to his weekend quests. The reports helped us realize his visual reasoning is phenomenal, which boosted his self-esteem."',
     author: "Meera Venkatesh",
     role: "Parent of Class 3 Student, Bengaluru",
-    bg: "bg-[#EAF7EF]/80",
+    bg: "bg-[#EAF7EF]",
   },
   {
     stars: 5,
@@ -25,7 +25,7 @@ const TESTIMONIALS = [
       '"A breath of fresh air in edtech. No rote learning pressure, cognitive assessments presented in a joyful format."',
     author: "Rajiv Malhotra",
     role: "Academic Director, Heritage Learning Group",
-    bg: "bg-[#FFF3D6]/80",
+    bg: "bg-[#FFF6DF]",
   },
   {
     stars: 5,
@@ -33,7 +33,7 @@ const TESTIMONIALS = [
       '"The gamified format turns cognitive milestones into an adventure. Kids love collecting constellation badges and never feel the pressure of a traditional test."',
     author: "Sunita Rao",
     role: "Head of Primary Curriculum, Mumbai",
-    bg: "bg-[#F0E6FF]/80",
+    bg: "bg-[#E6F4FA]",
   },
   {
     stars: 5,
@@ -41,7 +41,7 @@ const TESTIMONIALS = [
       '"We were always wondering how to guide our daughter\'s natural curiosity without screen fatigue. OrionKids\' personalized insights gave us a clear, joyful roadmap."',
     author: "Vikram & Sneha Joshi",
     role: "Parents of Grade 2 Explorer, Pune",
-    bg: "bg-[#FFE8EC]/80",
+    bg: "bg-[#FFECEF]",
   },
   {
     stars: 5,
@@ -49,7 +49,7 @@ const TESTIMONIALS = [
       '"A rare blend of developmental neuroscience and sheer playfulness. The insights provide actionable nudges that parents and educators can seamlessly use every day."',
     author: "Ananya Sengupta",
     role: "Child Development Specialist, Hyderabad",
-    bg: "bg-[#D8F3FF]/80",
+    bg: "bg-[#FFFCF6]",
   },
 ];
 
@@ -144,7 +144,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials-section"
-      className="relative w-full bg-[#EAF6FF] text-[#0A1D3D] pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16 px-3 sm:px-6 lg:px-8 overflow-hidden select-none scroll-mt-16"
+      className="relative w-full bg-home-bg-secondary text-home-text-primary pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16 px-3 sm:px-6 lg:px-8 overflow-hidden select-none scroll-mt-16"
     >
         <Image
     src="/robots/robo4.png"
@@ -182,7 +182,7 @@ export function TestimonialsSection() {
 
           {/* Main Headline */}
           <h2
-            className="text-[#0A1D3D] tracking-[-1.2px]"
+            className="text-[#24324A] tracking-[-1.2px]"
             style={{
               fontFamily: "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
               fontWeight: 800,
@@ -207,9 +207,9 @@ export function TestimonialsSection() {
             type="button"
             onClick={() => handleSlide("left")}
             aria-label="Previous testimonial"
-            className="shrink-0 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-[#0A1D3D] border-[2.5px] sm:border-[3px] border-[#0A1D3D] shadow-[3px_4px_0px_0px_#0A1D3D] flex items-center justify-center transition-all cursor-pointer select-none hover:bg-[#FFD54F] hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#0A1D3D] active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#0A1D3D]"
+            className="shrink-0 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFCF6] text-[#24324A] border-[2.5px] sm:border-[3px] border-[#24324A] shadow-[3px_4px_0px_0px_#24324A] flex items-center justify-center transition-all cursor-pointer select-none hover:bg-[#FFD85E] hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#24324A] active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#24324A]"
           >
-            <svg className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#0A1D3D]" fill="none" strokeWidth="2.5" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#24324A]" fill="none" strokeWidth="2.5" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
@@ -294,9 +294,9 @@ export function TestimonialsSection() {
             type="button"
             onClick={() => handleSlide("right")}
             aria-label="Next testimonial"
-            className="shrink-0 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-[#0A1D3D] border-[2.5px] sm:border-[3px] border-[#0A1D3D] shadow-[3px_4px_0px_0px_#0A1D3D] flex items-center justify-center transition-all cursor-pointer select-none hover:bg-[#FFD54F] hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#0A1D3D] active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#0A1D3D]"
+            className="shrink-0 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFFCF6] text-[#24324A] border-[2.5px] sm:border-[3px] border-[#24324A] shadow-[3px_4px_0px_0px_#24324A] flex items-center justify-center transition-all cursor-pointer select-none hover:bg-[#FFD85E] hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#24324A] active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#24324A]"
           >
-            <svg className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#0A1D3D]" fill="none" strokeWidth="2.5" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#24324A]" fill="none" strokeWidth="2.5" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </button>

@@ -34,16 +34,15 @@ export function PlayJourneyHeader({
 
       {/* 2. Main Navigation Bar */}
       <div className="w-full bg-[#FFFFFF] border-b border-[#D8DFE8]">
-        <div className="max-w-[1440px] w-full mx-auto h-[54px] sm:h-[60px] px-4 sm:px-8 lg:px-[88px] flex items-center gap-4 sm:gap-[24px]">
+        <div className="max-w-[1440px] w-full mx-auto h-[58px] sm:h-[68px] lg:h-[74px] px-4 sm:px-8 lg:px-[88px] flex items-center gap-4 sm:gap-[24px]">
           <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
               alt="OrionKids Logo"
-              width={110}
-              height={44}
+              width={115}
+              height={61}
               priority
-              className="w-[96px] sm:w-[110px] h-[34px] sm:h-[40px] object-contain"
-              style={{ width: "auto", height: "auto" }}
+              className="w-[96px] sm:w-[114px] lg:w-[126px] h-auto object-contain shrink-0"
             />
           </Link>
 

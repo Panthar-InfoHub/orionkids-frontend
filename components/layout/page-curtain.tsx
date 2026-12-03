@@ -11,10 +11,11 @@ interface PageCurtainProps {
  * a subtle curtain depth shadow along its bottom edge.
  */
 export function PageCurtain({ children, className = "" }: PageCurtainProps) {
+  const hasCustomBg = /\bbg-/.test(className);
   return (
     <div
       id="page-content-curtain"
-      className={`relative z-10 w-full bg-white shadow-[0_24px_48px_-12px_rgba(10,29,61,0.12)] ${className}`}
+      className={`relative z-10 w-full ${hasCustomBg ? "" : "bg-white"} shadow-[0_24px_48px_-12px_rgba(10,29,61,0.12)] ${className}`}
     >
       {children}
     </div>

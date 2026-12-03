@@ -102,10 +102,9 @@ export function AdminGuard({ children }: AdminGuardProps) {
           <Image
             src="/svg/Logo.svg"
             alt="OrionKids"
-            width={48}
-            height={24}
-            className="w-10 h-auto object-contain"
-            style={{ width: "auto", height: "auto" }}
+            width={115}
+            height={61}
+            className="w-12 h-auto object-contain"
           />
         </div>
         <div className="flex items-center gap-2 text-slate-700 font-bold text-sm">
@@ -124,15 +123,14 @@ export function AdminGuard({ children }: AdminGuardProps) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between selection:bg-[#FFE066] selection:text-[#0A1D3D]">
         <header className="w-full bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto h-[68px] px-4 sm:px-8 flex items-center justify-between">
-            <Link href="/" className="flex items-center" aria-label="OrionKids Home">
+          <div className="max-w-7xl mx-auto h-[68px] sm:h-[76px] lg:h-[82px] px-4 sm:px-8 flex items-center justify-between">
+            <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
               <Image
                 src="/svg/Logo.svg"
                 alt="OrionKids Logo"
                 width={115}
-                height={58}
-                className="h-9 w-auto object-contain"
-                style={{ width: "auto", height: "auto" }}
+                height={61}
+                className="w-[104px] sm:w-[120px] lg:w-[134px] h-auto object-contain shrink-0"
               />
             </Link>
             <Link
