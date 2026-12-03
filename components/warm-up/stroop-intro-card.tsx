@@ -22,77 +22,50 @@ export function StroopIntroCard({
   const [hintVisible, setHintVisible] = React.useState(true);
 
   return (
-    <div className="w-full md:max-w-[916px] flex-1 bg-white rounded-[24px] border border-[#E2E8F0] shadow-[0_8px_30px_rgba(10,29,61,0.03)] p-6 sm:p-[32px] flex flex-col justify-between min-h-[660px] gap-[24px]">
-      <div className="flex flex-col h-full justify-between gap-[24px]">
+    <div className="w-full md:max-w-[940px] flex-1 bg-white rounded-[18px] sm:rounded-[20px] border border-[#E2E8F0] shadow-[0_6px_24px_rgba(10,29,61,0.03)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4">
         {/* Top Header Section */}
-        <div className="flex flex-col gap-[8px]">
+        <div className="flex flex-col gap-1.5">
           {/* Overline tag: YOUR FIRST GAME · 1 OF 6 */}
           <span
-            style={{
-              fontFamily: JAKARTA,
-              fontWeight: 800,
-              fontSize: "11px",
-              lineHeight: "100%",
-              letterSpacing: "1px",
-              color: "#526176",
-              textTransform: "uppercase",
-            }}
+            className="text-[12px] font-bold tracking-[0.7px] text-[#526176] uppercase"
+            style={{ fontFamily: JAKARTA }}
           >
             YOUR FIRST GAME · 1 OF 6
           </span>
 
           {/* Title: Stroop colour-word */}
           <h2
-            style={{
-              fontFamily: LORA,
-              fontWeight: 700,
-              fontSize: "34px",
-              lineHeight: "125%",
-              letterSpacing: "-0.6px",
-              color: "#0A1D3D",
-            }}
+            className="text-[20px] sm:text-[22px] lg:text-[24px] font-bold leading-[1.24] tracking-[-0.4px] text-[#0A1D3D]"
+            style={{ fontFamily: LORA }}
           >
             Stroop Colour-Word
           </h2>
 
           {/* Subtitle: Level 1 · Spot the ink colour */}
           <p
-            style={{
-              fontFamily: JAKARTA,
-              fontWeight: 400,
-              fontSize: "16px",
-              lineHeight: "140%",
-              color: "#526176",
-            }}
+            className="text-[13.5px] sm:text-[14px] lg:text-[15px] leading-[1.4] text-[#526176]"
+            style={{ fontFamily: JAKARTA }}
           >
             Level 1 · Spot the ink colour
           </p>
         </div>
 
         {/* Center: Interactive Practice Preview Box */}
-        <div className="w-full rounded-[20px] bg-[#EEF6FC] border border-[#DCEBF6] p-6 sm:py-8 sm:px-10 flex flex-col items-center justify-center text-center my-auto shadow-sm">
+        <div className="w-full rounded-[16px] bg-[#EEF6FC] border border-[#DCEBF6] p-4 sm:py-5 sm:px-6 flex flex-col items-center justify-center text-center shadow-xs">
           {/* Instruction */}
           <h3
-            style={{
-              fontFamily: JAKARTA,
-              fontWeight: 700,
-              fontSize: "15px",
-              lineHeight: "140%",
-              color: "#0A1D3D",
-            }}
+            className="text-[14px] sm:text-[15px] font-semibold leading-[1.4] text-[#0A1D3D]"
+            style={{ fontFamily: JAKARTA }}
           >
             Notice the ink colour, then tap its name.
           </h3>
 
           {/* Ink Colour Word: RED */}
           <div
-            className="my-5 select-none"
+            className="my-3.5 select-none text-[34px] sm:text-[38px] font-extrabold leading-none tracking-[1.2px]"
             style={{
               fontFamily: JAKARTA,
-              fontWeight: 800,
-              fontSize: "44px",
-              lineHeight: "100%",
-              letterSpacing: "1.5px",
               color: "#E04F5F",
             }}
           >
@@ -174,11 +147,11 @@ export function StroopIntroCard({
         </div>
 
         {/* Pace Callout Banner */}
-        <div className="w-full bg-[#EAF7EF] border border-[#D1F2DD] rounded-[16px] px-5 py-4 flex items-center gap-3.5">
+        <div className="w-full bg-[#EAF7EF] border border-[#D1F2DD] rounded-[12px] px-4 py-3 flex items-center gap-3">
           {/* Pause / Cards Symbol */}
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#0A1D3D"
@@ -193,10 +166,10 @@ export function StroopIntroCard({
           </svg>
 
           <p
-            className="text-[14px] leading-relaxed"
+            className="text-[13px] sm:text-[13.5px] leading-snug"
             style={{ fontFamily: JAKARTA }}
           >
-            <strong className="font-extrabold text-[#0A1D3D]">
+            <strong className="font-bold text-[#0A1D3D]">
               Let’s go at your pace.
             </strong>{" "}
             <span className="text-[#526176]">
@@ -206,26 +179,21 @@ export function StroopIntroCard({
         </div>
 
         {/* Bottom Actions Row */}
-        <div className="pt-2 flex items-center justify-between gap-3">
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-2.5">
           {/* Back Button */}
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center justify-center gap-[12px] h-[54px] px-[24px] rounded-[12px] border border-[#0A1D3D] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none"
-            style={{
-              fontFamily: JAKARTA,
-              fontWeight: 800,
-              fontSize: "15px",
-              lineHeight: "100%",
-            }}
+            className="inline-flex items-center justify-center gap-1.5 h-[38px] sm:h-[40px] px-3.5 sm:px-4 rounded-[10px] border border-[#0A1D3D] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none text-[13px] font-semibold"
+            style={{ fontFamily: JAKARTA }}
           >
             <svg
-              width="18"
-              height="18"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#0A1D3D"
-              strokeWidth="2.5"
+              strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -235,12 +203,12 @@ export function StroopIntroCard({
           </button>
 
           {/* Right Actions: Take a pause & Start Stroop */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Take a pause */}
             <button
               type="button"
               onClick={onPause}
-              className="inline-flex items-center justify-center h-[54px] px-[24px] rounded-[12px] border border-[#D8DFE8] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none font-bold text-[15px]"
+              className="inline-flex items-center justify-center h-[38px] sm:h-[40px] px-3 sm:px-4 rounded-[10px] border border-[#D8DFE8] text-[#0A1D3D] bg-white hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer select-none font-semibold text-[13px]"
               style={{ fontFamily: JAKARTA }}
             >
               Take a pause
@@ -251,22 +219,17 @@ export function StroopIntroCard({
               type="button"
               onClick={onStartGame}
               disabled={isLoading}
-              className="inline-flex items-center justify-center gap-[12px] h-[54px] px-[28px] rounded-[12px] border-2 border-[#0A1D3D] bg-[#FFD028] text-[#0A1D3D] shadow-[2px_2px_0px_#0A1D3D] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer select-none disabled:opacity-75 disabled:cursor-not-allowed"
-              style={{
-                fontFamily: JAKARTA,
-                fontWeight: 800,
-                fontSize: "15px",
-                lineHeight: "100%",
-              }}
+              className="inline-flex items-center justify-center gap-1.5 h-[38px] sm:h-[40px] px-4 rounded-[10px] border-2 border-[#0A1D3D] bg-[#FFD028] text-[#0A1D3D] shadow-[2px_2px_0px_#0A1D3D] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer select-none disabled:opacity-75 disabled:cursor-not-allowed text-[13px] font-bold"
+              style={{ fontFamily: JAKARTA }}
             >
               <span>Start Stroop · Level 1</span>
               <svg
-                width="18"
-                height="18"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >

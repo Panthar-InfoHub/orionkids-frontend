@@ -12,17 +12,16 @@ interface WarmUpHeaderProps {
 }
 
 const JAKARTA = "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif";
-const SPACE = "var(--font-space-grotesk), 'Space Grotesk', sans-serif";
 
-export function WarmUpHeader({ currentStep, totalSteps, isLastStep, isCompleted = false }: WarmUpHeaderProps) {
+export function WarmUpHeader({ currentStep, totalSteps, isCompleted = false }: WarmUpHeaderProps) {
   return (
     <header className="w-full">
-      {/* 1. Topmost accent line: bg #FF8CC7, height 6px */}
-      <div className="w-full h-[6px] bg-[#FF8CC7]" />
+      {/* 1. Topmost accent line: bg #FF8CC7, height 4px */}
+      <div className="w-full h-[4px] bg-[#FF8CC7]" />
 
       {/* 2. Main Navigation Bar */}
       <div className="w-full bg-[#FFFFFF] border-b border-[#D8DFE8]">
-        <div className="max-w-[1440px] w-full mx-auto h-[64px] sm:h-[76px] lg:h-[84px] px-4 sm:px-6 lg:px-8 xl:px-[88px] flex items-center gap-[24px] sm:gap-[35px]">
+        <div className="max-w-[1320px] w-full mx-auto h-[52px] sm:h-[60px] lg:h-[64px] px-4 sm:px-6 lg:px-8 xl:px-14 flex items-center gap-4 sm:gap-6">
           <Link href="/" className="flex items-center shrink-0" aria-label="OrionKids Home">
             <Image
               src="/svg/Logo.svg"
@@ -30,25 +29,15 @@ export function WarmUpHeader({ currentStep, totalSteps, isLastStep, isCompleted 
               width={115}
               height={61}
               priority
-              className="w-[104px] sm:w-[122px] lg:w-[136px] xl:w-[146px] h-auto object-contain shrink-0"
+              className="w-[92px] sm:w-[108px] lg:w-[118px] h-auto object-contain shrink-0"
             />
           </Link>
 
-          {/* Pill in navbar: Hug (141px), Hug (23px), Radius 100px, Padding T/B 5px, L/R 10px, bg #EAF7EF, Text #0A1D3D */}
           <span
-            className="inline-flex items-center justify-center w-[130px] sm:w-[141px] h-[22px] rounded-[100px] text-[#0A1D3D] whitespace-nowrap shrink-0 select-none"
+            className="inline-flex items-center justify-center px-2.5 py-1 rounded-[100px] text-[#0A1D3D] whitespace-nowrap shrink-0 select-none text-[9.5px] font-bold tracking-[0.5px] uppercase"
             style={{
               backgroundColor: "#EAF7EF",
-              paddingTop: "4px",
-              paddingBottom: "4px",
-              paddingLeft: "8px",
-              paddingRight: "8px",
               fontFamily: JAKARTA,
-              fontWeight: 800,
-              fontSize: "9.5px",
-              lineHeight: "100%",
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
             }}
           >
             A WORLD OF POTENTIAL
@@ -56,70 +45,38 @@ export function WarmUpHeader({ currentStep, totalSteps, isLastStep, isCompleted 
         </div>
       </div>
 
-      {/* 3. Sub-header: Breadcrumb & Progress Stepper */}
-      <div className="w-full bg-[#F0F6FA] pt-2.5 sm:pt-3 pb-2">
-        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-[88px] flex flex-col gap-[10px] sm:gap-[12px]">
+      {/* 3. Sub-header: Compact Breadcrumb & Progress Stepper */}
+      <div className="w-full bg-[#F0F6FA] pt-2 pb-1.5">
+        <div className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 flex flex-col gap-1.5 sm:gap-2">
           {/* Top Row: Breadcrumbs on Left, Step Indicator on Right */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Breadcrumb Steps */}
-            <div className="flex items-center gap-1.5" style={{ fontFamily: JAKARTA }}>
-              {/* Profile ready: 400 Regular, 12px, #526176 */}
-              <span
-                style={{
-                  fontFamily: JAKARTA,
-                  fontWeight: 400,
-                  fontSize: "12px",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
-                  color: "#526176",
-                }}
-              >
+            <div className="flex items-center gap-1.5 text-[12px]" style={{ fontFamily: JAKARTA }}>
+              <span className="font-normal text-[#526176]">
                 Profile ready
               </span>
 
-              <span className="text-[#526176] text-[12px] select-none">›</span>
+              <span className="text-[#526176] select-none">›</span>
 
-              {/* Your warm-up: 800 ExtraBold during warm-up, 400 Regular when completed */}
               <span
-                style={{
-                  fontFamily: JAKARTA,
-                  fontWeight: isCompleted ? 400 : 800,
-                  fontSize: "12px",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
-                  color: isCompleted ? "#526176" : "#0A1D3D",
-                }}
+                className={isCompleted ? "font-normal text-[#526176]" : "font-bold text-[#0A1D3D]"}
               >
                 Your warm-up
               </span>
 
-              <span className="text-[#526176] text-[12px] select-none">›</span>
+              <span className="text-[#526176] select-none">›</span>
 
-              {/* Stroop colour-word: 800 ExtraBold when warm-up completed, 400 Regular during warm-up */}
               <span
-                style={{
-                  fontFamily: JAKARTA,
-                  fontWeight: isCompleted ? 800 : 400,
-                  fontSize: "12px",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
-                  color: isCompleted ? "#0A1D3D" : "#526176",
-                }}
+                className={isCompleted ? "font-bold text-[#0A1D3D]" : "font-normal text-[#526176]"}
               >
                 Stroop colour-word
               </span>
             </div>
 
-            {/* Right step indicator: Warm-up • 6 of 6 OR Warm-up complete · 6 of 6 */}
+            {/* Right step indicator: 12–13px compact text */}
             <div
-              style={{
-                fontFamily: JAKARTA,
-                fontWeight: 700,
-                fontSize: "14px",
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                color: "#0A1D3D",
-              }}
+              className="text-[12px] sm:text-[13px] font-semibold text-[#0A1D3D]"
+              style={{ fontFamily: JAKARTA }}
             >
               {isCompleted
                 ? `Warm-up complete · ${totalSteps} of ${totalSteps}`
@@ -127,14 +84,14 @@ export function WarmUpHeader({ currentStep, totalSteps, isLastStep, isCompleted 
             </div>
           </div>
 
-          {/* 6-Segment Progress Bar: Yellow line height 6px */}
-          <div className="grid grid-cols-6 gap-2 w-full">
+          {/* 6-Segment Progress Bar */}
+          <div className="grid grid-cols-6 gap-1.5 sm:gap-2 w-full">
             {Array.from({ length: totalSteps }).map((_, idx) => {
               const isCompletedOrActive = isCompleted || idx <= currentStep;
               return (
                 <div
                   key={idx}
-                  className="h-[6px] rounded-full transition-all duration-300"
+                  className="h-[5px] rounded-full transition-all duration-300"
                   style={{
                     backgroundColor: isCompletedOrActive ? "#FFD54F" : "#E2E8F0",
                   }}
