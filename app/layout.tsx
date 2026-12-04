@@ -39,9 +39,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://orionkids.in"
   ),
-  title: "OrionKids | Stronger Thinking. Brighter Tomorrows.",
+  title: "OrionKids | Nurturing Minds. Shaping Futures.",
   description:
     "Playful cognitive assessment, thoughtful insights and practical next steps for kids in Classes 1–4. Where every kid is a star.",
+  openGraph: {
+    title: "OrionKids | Nurturing Minds. Shaping Futures.",
+    description:
+      "Playful cognitive assessment, thoughtful insights and practical next steps for kids in Classes 1–4. Where every kid is a star.",
+    siteName: "OrionKids",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OrionKids | Nurturing Minds. Shaping Futures.",
+    description:
+      "Playful cognitive assessment, thoughtful insights and practical next steps for kids in Classes 1–4. Where every kid is a star.",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
