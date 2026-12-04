@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Navbar } from "@/components/layout/navbar";
 import { PageCurtain } from "@/components/layout/page-curtain";
@@ -12,6 +13,25 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { CtaBannerSection } from "@/components/sections/cta-banner-section";
 import { FooterSection } from "@/components/layout/footer-section";
+
+const SITE_DESCRIPTION =
+  "Playful cognitive assessment, thoughtful insights and practical next steps for kids in Classes 1–4. Where every kid is a star.";
+
+export const metadata: Metadata = {
+  title: "OrionKids | Nurturing Minds. Shaping Futures.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: "OrionKids | Nurturing Minds. Shaping Futures.",
+    description: SITE_DESCRIPTION,
+    siteName: "OrionKids",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OrionKids | Nurturing Minds. Shaping Futures.",
+    description: SITE_DESCRIPTION,
+  },
+};
 
 export default function Home() {
   return (
