@@ -49,6 +49,25 @@ test("every warm-up question references an existing local WebP graphic, fallback
 
     const fallback = path.join(publicDir, question.graphic.fallbackSrc.replace(/^\//, ""));
     assert.ok(fs.existsSync(fallback));
+
+    assert.equal(question.showQuestionGraphic, false, `Q${question.id} should prioritize option images`);
+    if (question.layout !== "grid-4") {
+      const optionAssets = new Set<string>();
+      for (const opt of question.options) {
+        assert.ok(opt.image, `Option ${opt.id} on Q${question.id} must define an image`);
+        assert.ok(opt.image.src.startsWith("/assets/warm-up/options/"));
+        assert.ok(opt.image.src.endsWith(".webp"));
+        assert.ok(opt.image.alt.trim().length > 10);
+        const optDiskPath = path.join(publicDir, opt.image.src.replace(/^\//, ""));
+        assert.ok(fs.existsSync(optDiskPath), `Option asset missing: ${opt.image.src}`);
+        assert.ok(fs.statSync(optDiskPath).size > 3_000, `Option asset unexpectedly small: ${opt.image.src}`);
+        assert.ok(!optionAssets.has(opt.image.src), `Duplicate option asset inside Q${question.id}`);
+        optionAssets.add(opt.image.src);
+
+        const optFallback = path.join(publicDir, opt.image.fallbackSrc.replace(/^\//, ""));
+        assert.ok(fs.existsSync(optFallback), `Option fallback missing: ${opt.image.fallbackSrc}`);
+      }
+    }
   }
 });
 

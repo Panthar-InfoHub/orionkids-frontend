@@ -1,0 +1,11 @@
+<svg width="480" height="360" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OrionKids option illustration fallback">
+  <rect width="480" height="360" rx="24" fill="#F8FAFC" />
+  <circle cx="96" cy="84" r="46" fill="#FFE8A3" fill-opacity="0.65" />
+  <circle cx="384" cy="276" r="56" fill="#C7EBFA" fill-opacity="0.65" />
+  <circle cx="240" cy="180" r="84" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4" />
+  <path d="M240 120L256 156.5L296 160.3L266 186.6L274.5 225.5L240 205.2L205.5 225.5L214 186.6L184 160.3L224 156.5L240 120Z" fill="#FFD54F" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="227" cy="175" r="4" fill="#0A1D3D" />
+  <circle cx="253" cy="175" r="4" fill="#0A1D3D" />
+  <path d="M230 189C235 195 245 195 250 189" stroke="#0A1D3D" stroke-width="3.5" stroke-linecap="round" />
+</svg>
+

@@ -404,9 +404,9 @@ function WarmUpContent() {
                 transition={{ duration: prefersReducedMotion ? 0.08 : 0.2, ease: "easeOut" }}
                 className="flex flex-col flex-1 justify-between gap-3 sm:gap-3.5"
               >
-                {/* Question Header + Compact Balanced Visual */}
+                {/* Question Header (shows reference graphic only when required by a question) */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 lg:gap-6">
-                  <div className="flex flex-col gap-1.5 min-w-0 flex-1">
+                  <div className="flex flex-col gap-1 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className="text-[12px] font-bold tracking-[0.7px] text-[#526176] uppercase"
@@ -433,7 +433,7 @@ function WarmUpContent() {
                     </h2>
 
                     <p
-                      className="text-[13.5px] sm:text-[14px] lg:text-[15px] leading-[1.45] text-[#526176]"
+                      className="text-[13.5px] sm:text-[14px] lg:text-[15px] leading-[1.4] text-[#526176]"
                       style={{ fontFamily: JAKARTA }}
                     >
                       {currentQuestion.subtitle}
@@ -461,12 +461,13 @@ function WarmUpContent() {
                     )}
                   </div>
 
-                  {/* Balanced Compact Warm-Up Graphic */}
-                  <WarmUpQuestionGraphic
-                    graphic={currentQuestion.graphic}
-                    stepNumber={currentQuestion.stepNumber}
-                    totalSteps={totalSteps}
-                  />
+                  {currentQuestion.showQuestionGraphic && (
+                    <WarmUpQuestionGraphic
+                      graphic={currentQuestion.graphic}
+                      stepNumber={currentQuestion.stepNumber}
+                      totalSteps={totalSteps}
+                    />
+                  )}
                 </div>
 
                 {/* Options or Text Container */}
@@ -492,10 +493,10 @@ function WarmUpContent() {
                   <div
                     className={`w-full max-w-[880px] ${
                       currentQuestion.layout === "grid-4"
-                        ? "grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5"
+                        ? "grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"
                         : currentQuestion.layout === "grid-3"
-                        ? "grid grid-cols-1 lg:grid-cols-3 gap-2 sm:gap-2.5"
-                        : "grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5"
+                        ? "grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"
+                        : "grid grid-cols-2 gap-2.5 sm:gap-3"
                     }`}
                   >
                     {currentQuestion.options.map((option) => {
